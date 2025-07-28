@@ -1,0 +1,66 @@
+package com.beniamin.projecttemplatewithauth.controller;
+
+import jakarta.annotation.security.PermitAll;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.Map;
+
+@RestController
+public class TestController {
+
+    private static final Logger logger = LoggerFactory.getLogger(TestController.class);
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    @PermitAll
+    @GetMapping("/test")
+    public Map<String, Object> test() {
+        logger.info("User service business operation started");
+        
+        // Business logic - user authentication and profile retrieval
+        String userId = "user-123";
+        String userRole = "USER";
+        String email = "user@example.com";
+        
+        logger.info("User authentication process initiated");
+        logger.info("User authenticated successfully: ID={}, Role={}, Email={}", userId, userRole, email);
+        
+        // Simulate additional business logic
+        logger.info("User profile data retrieved from database");
+        logger.info("User permissions validated");
+        
+        // Business operation - get user's recommended products
+        logger.info("Fetching user's recommended products from product service");
+        Map<String, Object> productData = null;
+        try {
+            ResponseEntity<Map> productResponse = restTemplate.getForEntity(
+                "http://localhost:8082/test", 
+                Map.class
+            );
+            productData = productResponse.getBody();
+            logger.info("User's recommended products retrieved successfully");
+        } catch (Exception e) {
+            logger.error("Error fetching user's recommended products: {}", e.getMessage());
+        }
+        
+        logger.info("User service business operation completed");
+        
+        return Map.of(
+            "service", "user-service",
+            "message", "User authentication successful",
+            "userId", userId,
+            "userRole", userRole,
+            "email", email,
+            "status", "authenticated",
+            "recommendedProducts", productData
+        );
+    }
+}
+

@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: product_db
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: verysecret
+    ports:
+      - "3307:3306"
+    volumes:
+      - product_mysql_data:/var/lib/mysql
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    ports:
+      - "5046:5044"
+    volumes:
+      - ./logs:/logs
+      - ./logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
+    environment:
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
+    networks:
+      - default
+
+volumes:
+  product_mysql_data:
+
+# This allows Docker containers to communicate with host
+networks:
+  default:
+    driver: bridge

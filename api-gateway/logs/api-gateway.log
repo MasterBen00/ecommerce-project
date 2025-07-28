@@ -1,0 +1,663 @@
+{"@timestamp":"2025-07-29T00:15:40.8329579+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 27392 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T00:15:40.8370966+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T00:15:41.1939288+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T00:15:41.2034797+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T00:15:41.2039816+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T00:15:41.2039816+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T00:15:41.2214582+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T00:15:41.2214582+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 365 ms"}
+{"@timestamp":"2025-07-29T00:15:41.3611981+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T00:15:41.3692106+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T00:15:41.3727704+06:00","level":"INFO","message":"Started ApiGatewayApplication in 0.873 seconds (process running for 1.134)"}
+{"@timestamp":"2025-07-29T00:18:22.9388491+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T00:18:22.9388491+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T00:18:22.9388491+06:00","level":"INFO","message":"Completed initialization in 0 ms"}
+{"@timestamp":"2025-07-29T00:18:22.9529105+06:00","level":"INFO","traceId":"77049d2d-8f85-4204-bd74-2e22ced00754","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T00:18:22.9529105+06:00","level":"INFO","traceId":"77049d2d-8f85-4204-bd74-2e22ced00754","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T00:18:23.0428295+06:00","level":"ERROR","traceId":"77049d2d-8f85-4204-bd74-2e22ced00754","service":"api-gateway","message":"Error calling user service: 500  on GET request for \"http://localhost:8081/test\": \"{\"timestamp\":\"2025-07-29 00:18:23\",\"message\":null,\"errorType\":\"INTERNAL_SERVER_ERROR\"}\""}
+{"@timestamp":"2025-07-29T00:18:23.0438341+06:00","level":"ERROR","traceId":"77049d2d-8f85-4204-bd74-2e22ced00754","service":"api-gateway","message":"Error calling product service: I/O error on GET request for \"http://localhost:8082/test\": Connection refused: connect"}
+{"@timestamp":"2025-07-29T00:18:23.0438341+06:00","level":"INFO","traceId":"77049d2d-8f85-4204-bd74-2e22ced00754","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T00:18:23.0468331+06:00","level":"ERROR","message":"Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException] with root cause"}
+{"@timestamp":"2025-07-29T00:23:11.2226685+06:00","level":"INFO","traceId":"0205ceed-4986-4739-8404-00ae78b0857b","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T00:23:11.2236687+06:00","level":"INFO","traceId":"0205ceed-4986-4739-8404-00ae78b0857b","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T00:23:11.2291804+06:00","level":"ERROR","traceId":"0205ceed-4986-4739-8404-00ae78b0857b","service":"api-gateway","message":"Error calling user service: 500  on GET request for \"http://localhost:8081/test\": \"{\"timestamp\":\"2025-07-29 00:23:11\",\"message\":null,\"errorType\":\"INTERNAL_SERVER_ERROR\"}\""}
+{"@timestamp":"2025-07-29T00:23:11.2291804+06:00","level":"ERROR","traceId":"0205ceed-4986-4739-8404-00ae78b0857b","service":"api-gateway","message":"Error calling product service: I/O error on GET request for \"http://localhost:8082/test\": Connection refused: connect"}
+{"@timestamp":"2025-07-29T00:23:11.2291804+06:00","level":"INFO","traceId":"0205ceed-4986-4739-8404-00ae78b0857b","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T00:23:11.2307862+06:00","level":"ERROR","message":"Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException] with root cause"}
+{"@timestamp":"2025-07-29T00:23:46.1617701+06:00","level":"INFO","traceId":"a9bf2f6f-79e3-4793-90c0-9fbb8c478c38","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T00:23:46.1627698+06:00","level":"INFO","traceId":"a9bf2f6f-79e3-4793-90c0-9fbb8c478c38","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T00:23:46.1868881+06:00","level":"INFO","traceId":"a9bf2f6f-79e3-4793-90c0-9fbb8c478c38","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T00:23:46.1888917+06:00","level":"INFO","traceId":"a9bf2f6f-79e3-4793-90c0-9fbb8c478c38","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T00:23:46.1888917+06:00","level":"INFO","traceId":"a9bf2f6f-79e3-4793-90c0-9fbb8c478c38","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T00:45:26.7413185+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T00:45:26.7465672+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T00:48:19.7384889+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 24164 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T00:48:19.7424934+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T00:48:20.0930549+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T00:48:20.0987475+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T00:48:20.0997793+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T00:48:20.0997793+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T00:48:20.116622+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T00:48:20.116622+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 354 ms"}
+{"@timestamp":"2025-07-29T00:48:20.2544076+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T00:48:20.261978+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T00:48:20.2649783+06:00","level":"INFO","message":"Started ApiGatewayApplication in 0.836 seconds (process running for 1.081)"}
+{"@timestamp":"2025-07-29T00:49:46.5126596+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T00:49:46.5197801+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T00:49:47.9103672+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 2148 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T00:49:47.914902+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T00:49:48.3892586+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T00:49:48.3950199+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T00:49:48.3955378+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T00:49:48.3960608+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T00:49:48.4195326+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T00:49:48.4195326+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 481 ms"}
+{"@timestamp":"2025-07-29T00:49:48.6563145+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T00:49:48.6680019+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T00:49:48.6727769+06:00","level":"INFO","message":"Started ApiGatewayApplication in 1.177 seconds (process running for 1.479)"}
+{"@timestamp":"2025-07-29T00:51:38.8456812+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T00:51:38.8456812+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T00:51:38.8456812+06:00","level":"INFO","message":"Completed initialization in 0 ms"}
+{"@timestamp":"2025-07-29T00:51:38.8574603+06:00","level":"INFO","traceId":"89ddd0f1-00bf-4448-8055-4d1b9f9b5109","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T00:51:38.8574603+06:00","level":"INFO","traceId":"89ddd0f1-00bf-4448-8055-4d1b9f9b5109","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T00:51:38.8735629+06:00","level":"ERROR","traceId":"89ddd0f1-00bf-4448-8055-4d1b9f9b5109","service":"api-gateway","message":"Error calling user service: I/O error on GET request for \"http://localhost:8081/test\": Connection refused: connect"}
+{"@timestamp":"2025-07-29T00:51:38.8745638+06:00","level":"ERROR","traceId":"89ddd0f1-00bf-4448-8055-4d1b9f9b5109","service":"api-gateway","message":"Error calling product service: I/O error on GET request for \"http://localhost:8082/test\": Connection refused: connect"}
+{"@timestamp":"2025-07-29T00:51:38.8745638+06:00","level":"INFO","traceId":"89ddd0f1-00bf-4448-8055-4d1b9f9b5109","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T00:51:38.8765632+06:00","level":"ERROR","message":"Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException] with root cause"}
+{"@timestamp":"2025-07-29T01:20:42.8720015+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T01:20:42.8780401+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T01:37:11.2923985+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 3636 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T01:37:11.2963978+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T01:37:11.6626205+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T01:37:11.6681619+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T01:37:11.6681619+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T01:37:11.6681619+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T01:37:11.6884642+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T01:37:11.6884642+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 372 ms"}
+{"@timestamp":"2025-07-29T01:37:11.8179922+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T01:37:11.826061+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T01:37:11.8290604+06:00","level":"INFO","message":"Started ApiGatewayApplication in 0.846 seconds (process running for 1.099)"}
+{"@timestamp":"2025-07-29T01:39:45.4851181+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T01:39:45.4921153+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T02:08:35.3716796+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 10576 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T02:08:35.3772597+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T02:08:35.8019318+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T02:08:35.8074476+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T02:08:35.8089551+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T02:08:35.8089551+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T02:08:35.8392913+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T02:08:35.8397976+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 436 ms"}
+{"@timestamp":"2025-07-29T02:08:36.0224686+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T02:08:36.0336276+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T02:08:36.0372007+06:00","level":"INFO","message":"Started ApiGatewayApplication in 1.07 seconds (process running for 1.43)"}
+{"@timestamp":"2025-07-29T02:08:47.7121021+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T02:08:47.7121021+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T02:08:47.7121021+06:00","level":"INFO","message":"Completed initialization in 0 ms"}
+{"@timestamp":"2025-07-29T02:08:47.7266823+06:00","level":"INFO","traceId":"c72007ab-fcd1-4db2-8fe3-13deb8e6465f","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:08:47.7266823+06:00","level":"INFO","traceId":"c72007ab-fcd1-4db2-8fe3-13deb8e6465f","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:08:47.864514+06:00","level":"INFO","traceId":"c72007ab-fcd1-4db2-8fe3-13deb8e6465f","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:08:47.8674911+06:00","level":"INFO","traceId":"c72007ab-fcd1-4db2-8fe3-13deb8e6465f","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:08:47.8674911+06:00","level":"INFO","traceId":"c72007ab-fcd1-4db2-8fe3-13deb8e6465f","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:08:58.635719+06:00","level":"INFO","traceId":"14d81f79-fe27-490b-857b-56dc2e5266f1","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:08:58.635719+06:00","level":"INFO","traceId":"14d81f79-fe27-490b-857b-56dc2e5266f1","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:08:58.6412231+06:00","level":"INFO","traceId":"14d81f79-fe27-490b-857b-56dc2e5266f1","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:08:58.6442248+06:00","level":"INFO","traceId":"14d81f79-fe27-490b-857b-56dc2e5266f1","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:08:58.6442248+06:00","level":"INFO","traceId":"14d81f79-fe27-490b-857b-56dc2e5266f1","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:08:59.2435964+06:00","level":"INFO","traceId":"a7076f4c-5dc2-4169-9565-832614c639e5","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:08:59.2435964+06:00","level":"INFO","traceId":"a7076f4c-5dc2-4169-9565-832614c639e5","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:08:59.2485951+06:00","level":"INFO","traceId":"a7076f4c-5dc2-4169-9565-832614c639e5","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:08:59.2505958+06:00","level":"INFO","traceId":"a7076f4c-5dc2-4169-9565-832614c639e5","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:08:59.2505958+06:00","level":"INFO","traceId":"a7076f4c-5dc2-4169-9565-832614c639e5","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:08:59.7163633+06:00","level":"INFO","traceId":"341b89a9-6314-4903-baa5-02d888df632b","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:08:59.7163633+06:00","level":"INFO","traceId":"341b89a9-6314-4903-baa5-02d888df632b","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:08:59.7214767+06:00","level":"INFO","traceId":"341b89a9-6314-4903-baa5-02d888df632b","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:08:59.723476+06:00","level":"INFO","traceId":"341b89a9-6314-4903-baa5-02d888df632b","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:08:59.723476+06:00","level":"INFO","traceId":"341b89a9-6314-4903-baa5-02d888df632b","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:09:00.1658178+06:00","level":"INFO","traceId":"20e130fe-c239-4caf-9e46-b8d2e5f5fcb1","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:09:00.1663429+06:00","level":"INFO","traceId":"20e130fe-c239-4caf-9e46-b8d2e5f5fcb1","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:09:00.1731956+06:00","level":"INFO","traceId":"20e130fe-c239-4caf-9e46-b8d2e5f5fcb1","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:00.1758496+06:00","level":"INFO","traceId":"20e130fe-c239-4caf-9e46-b8d2e5f5fcb1","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:00.1758496+06:00","level":"INFO","traceId":"20e130fe-c239-4caf-9e46-b8d2e5f5fcb1","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:09:00.5983911+06:00","level":"INFO","traceId":"fad35f65-20e6-4350-8b0d-0e1a3672be36","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:09:00.5983911+06:00","level":"INFO","traceId":"fad35f65-20e6-4350-8b0d-0e1a3672be36","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:09:00.6033894+06:00","level":"INFO","traceId":"fad35f65-20e6-4350-8b0d-0e1a3672be36","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:00.6058996+06:00","level":"INFO","traceId":"fad35f65-20e6-4350-8b0d-0e1a3672be36","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:00.6058996+06:00","level":"INFO","traceId":"fad35f65-20e6-4350-8b0d-0e1a3672be36","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:09:01.0256398+06:00","level":"INFO","traceId":"a875ffba-e83d-4ba5-93ef-5558e0c5d9cc","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:09:01.0256398+06:00","level":"INFO","traceId":"a875ffba-e83d-4ba5-93ef-5558e0c5d9cc","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:09:01.0312184+06:00","level":"INFO","traceId":"a875ffba-e83d-4ba5-93ef-5558e0c5d9cc","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:01.0332226+06:00","level":"INFO","traceId":"a875ffba-e83d-4ba5-93ef-5558e0c5d9cc","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:01.0332226+06:00","level":"INFO","traceId":"a875ffba-e83d-4ba5-93ef-5558e0c5d9cc","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:09:01.429013+06:00","level":"INFO","traceId":"153c73f7-4511-4e87-95c2-f9d04752d84e","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:09:01.429013+06:00","level":"INFO","traceId":"153c73f7-4511-4e87-95c2-f9d04752d84e","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:09:01.4345139+06:00","level":"INFO","traceId":"153c73f7-4511-4e87-95c2-f9d04752d84e","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:01.4355183+06:00","level":"INFO","traceId":"153c73f7-4511-4e87-95c2-f9d04752d84e","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:01.4355183+06:00","level":"INFO","traceId":"153c73f7-4511-4e87-95c2-f9d04752d84e","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:09:01.8373044+06:00","level":"INFO","traceId":"a1c3eb2d-146a-4f3c-8d39-843390e84d74","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:09:01.8373044+06:00","level":"INFO","traceId":"a1c3eb2d-146a-4f3c-8d39-843390e84d74","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:09:01.8423051+06:00","level":"INFO","traceId":"a1c3eb2d-146a-4f3c-8d39-843390e84d74","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:01.8438704+06:00","level":"INFO","traceId":"a1c3eb2d-146a-4f3c-8d39-843390e84d74","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:09:01.8438704+06:00","level":"INFO","traceId":"a1c3eb2d-146a-4f3c-8d39-843390e84d74","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:15:57.6040228+06:00","level":"INFO","traceId":"1e18ff6e-75d9-4e69-873a-beb4390f5922","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:15:57.6040228+06:00","level":"INFO","traceId":"1e18ff6e-75d9-4e69-873a-beb4390f5922","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:15:57.612532+06:00","level":"INFO","traceId":"1e18ff6e-75d9-4e69-873a-beb4390f5922","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:57.6136321+06:00","level":"INFO","traceId":"1e18ff6e-75d9-4e69-873a-beb4390f5922","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:57.6146415+06:00","level":"INFO","traceId":"1e18ff6e-75d9-4e69-873a-beb4390f5922","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:15:58.1918657+06:00","level":"INFO","traceId":"185850b1-60bf-4139-8335-eb2c669b2669","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:15:58.1918657+06:00","level":"INFO","traceId":"185850b1-60bf-4139-8335-eb2c669b2669","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:15:58.1978857+06:00","level":"INFO","traceId":"185850b1-60bf-4139-8335-eb2c669b2669","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:58.199886+06:00","level":"INFO","traceId":"185850b1-60bf-4139-8335-eb2c669b2669","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:58.2008879+06:00","level":"INFO","traceId":"185850b1-60bf-4139-8335-eb2c669b2669","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:15:58.6643052+06:00","level":"INFO","traceId":"1bff4844-5f24-4246-a80f-7439ea3dbb58","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:15:58.6643052+06:00","level":"INFO","traceId":"1bff4844-5f24-4246-a80f-7439ea3dbb58","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:15:58.6698225+06:00","level":"INFO","traceId":"1bff4844-5f24-4246-a80f-7439ea3dbb58","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:58.6718227+06:00","level":"INFO","traceId":"1bff4844-5f24-4246-a80f-7439ea3dbb58","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:58.6718227+06:00","level":"INFO","traceId":"1bff4844-5f24-4246-a80f-7439ea3dbb58","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:15:59.1149319+06:00","level":"INFO","traceId":"9266219e-d2d5-41d3-b105-29d89abcc86a","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:15:59.1149319+06:00","level":"INFO","traceId":"9266219e-d2d5-41d3-b105-29d89abcc86a","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:15:59.1219334+06:00","level":"INFO","traceId":"9266219e-d2d5-41d3-b105-29d89abcc86a","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:59.1234344+06:00","level":"INFO","traceId":"9266219e-d2d5-41d3-b105-29d89abcc86a","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:59.1234344+06:00","level":"INFO","traceId":"9266219e-d2d5-41d3-b105-29d89abcc86a","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:15:59.4856965+06:00","level":"INFO","traceId":"389d6586-7e04-40ca-b891-50f1a561cd4f","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:15:59.4856965+06:00","level":"INFO","traceId":"389d6586-7e04-40ca-b891-50f1a561cd4f","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:15:59.4906971+06:00","level":"INFO","traceId":"389d6586-7e04-40ca-b891-50f1a561cd4f","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:59.4932+06:00","level":"INFO","traceId":"389d6586-7e04-40ca-b891-50f1a561cd4f","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:59.4932+06:00","level":"INFO","traceId":"389d6586-7e04-40ca-b891-50f1a561cd4f","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:15:59.859255+06:00","level":"INFO","traceId":"4d1b8b25-7af1-4158-9b4d-d97795c169f6","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:15:59.859255+06:00","level":"INFO","traceId":"4d1b8b25-7af1-4158-9b4d-d97795c169f6","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:15:59.8647638+06:00","level":"INFO","traceId":"4d1b8b25-7af1-4158-9b4d-d97795c169f6","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:59.8667654+06:00","level":"INFO","traceId":"4d1b8b25-7af1-4158-9b4d-d97795c169f6","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:15:59.8667654+06:00","level":"INFO","traceId":"4d1b8b25-7af1-4158-9b4d-d97795c169f6","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:16:00.5252058+06:00","level":"INFO","traceId":"a48bde47-1f49-462d-89b2-093ab9a848da","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:16:00.5257286+06:00","level":"INFO","traceId":"a48bde47-1f49-462d-89b2-093ab9a848da","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:16:00.5316249+06:00","level":"INFO","traceId":"a48bde47-1f49-462d-89b2-093ab9a848da","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:16:00.5342171+06:00","level":"INFO","traceId":"a48bde47-1f49-462d-89b2-093ab9a848da","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:16:00.5342171+06:00","level":"INFO","traceId":"a48bde47-1f49-462d-89b2-093ab9a848da","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:21:39.5304981+06:00","level":"INFO","traceId":"92af528b-0a98-4942-a311-7f8d8e059ddc","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:21:39.5304981+06:00","level":"INFO","traceId":"92af528b-0a98-4942-a311-7f8d8e059ddc","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:21:39.6209661+06:00","level":"INFO","traceId":"92af528b-0a98-4942-a311-7f8d8e059ddc","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:39.6234748+06:00","level":"INFO","traceId":"92af528b-0a98-4942-a311-7f8d8e059ddc","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:39.6234748+06:00","level":"INFO","traceId":"92af528b-0a98-4942-a311-7f8d8e059ddc","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:21:40.0640309+06:00","level":"INFO","traceId":"ae15cf68-3064-42b0-868a-a65a326f57ed","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:21:40.0640309+06:00","level":"INFO","traceId":"ae15cf68-3064-42b0-868a-a65a326f57ed","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:21:40.0692026+06:00","level":"INFO","traceId":"ae15cf68-3064-42b0-868a-a65a326f57ed","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:40.0712035+06:00","level":"INFO","traceId":"ae15cf68-3064-42b0-868a-a65a326f57ed","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:40.0712035+06:00","level":"INFO","traceId":"ae15cf68-3064-42b0-868a-a65a326f57ed","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:21:40.6889861+06:00","level":"INFO","traceId":"2fe005b7-a9d6-4369-b5b9-f37cbdb7c71a","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:21:40.6889861+06:00","level":"INFO","traceId":"2fe005b7-a9d6-4369-b5b9-f37cbdb7c71a","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:21:40.6944955+06:00","level":"INFO","traceId":"2fe005b7-a9d6-4369-b5b9-f37cbdb7c71a","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:40.6954958+06:00","level":"INFO","traceId":"2fe005b7-a9d6-4369-b5b9-f37cbdb7c71a","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:40.6954958+06:00","level":"INFO","traceId":"2fe005b7-a9d6-4369-b5b9-f37cbdb7c71a","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:21:41.1512868+06:00","level":"INFO","traceId":"f69089a8-362c-4923-a286-aa6b706ad84c","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:21:41.1512868+06:00","level":"INFO","traceId":"f69089a8-362c-4923-a286-aa6b706ad84c","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:21:41.1562862+06:00","level":"INFO","traceId":"f69089a8-362c-4923-a286-aa6b706ad84c","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:41.1582865+06:00","level":"INFO","traceId":"f69089a8-362c-4923-a286-aa6b706ad84c","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:41.1582865+06:00","level":"INFO","traceId":"f69089a8-362c-4923-a286-aa6b706ad84c","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:21:41.5557771+06:00","level":"INFO","traceId":"52cb74d4-9c29-4aac-85e7-d418287aae1e","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:21:41.5567767+06:00","level":"INFO","traceId":"52cb74d4-9c29-4aac-85e7-d418287aae1e","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:21:41.5612838+06:00","level":"INFO","traceId":"52cb74d4-9c29-4aac-85e7-d418287aae1e","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:41.5622841+06:00","level":"INFO","traceId":"52cb74d4-9c29-4aac-85e7-d418287aae1e","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:41.5622841+06:00","level":"INFO","traceId":"52cb74d4-9c29-4aac-85e7-d418287aae1e","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:21:41.9679486+06:00","level":"INFO","traceId":"cc850ff0-30c2-45e4-b328-53a5628e689d","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:21:41.9679486+06:00","level":"INFO","traceId":"cc850ff0-30c2-45e4-b328-53a5628e689d","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:21:41.9734553+06:00","level":"INFO","traceId":"cc850ff0-30c2-45e4-b328-53a5628e689d","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:41.9744555+06:00","level":"INFO","traceId":"cc850ff0-30c2-45e4-b328-53a5628e689d","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:21:41.9744555+06:00","level":"INFO","traceId":"cc850ff0-30c2-45e4-b328-53a5628e689d","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:03.4717432+06:00","level":"INFO","traceId":"818f4ea3-d4f7-4a79-9460-79ab98b2b735","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:03.4717432+06:00","level":"INFO","traceId":"818f4ea3-d4f7-4a79-9460-79ab98b2b735","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:03.5786886+06:00","level":"INFO","traceId":"818f4ea3-d4f7-4a79-9460-79ab98b2b735","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:03.5806884+06:00","level":"INFO","traceId":"818f4ea3-d4f7-4a79-9460-79ab98b2b735","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:03.5816912+06:00","level":"INFO","traceId":"818f4ea3-d4f7-4a79-9460-79ab98b2b735","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:04.1716937+06:00","level":"INFO","traceId":"27d764ec-b75b-4989-a14d-7cd38f07210d","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:04.1726929+06:00","level":"INFO","traceId":"27d764ec-b75b-4989-a14d-7cd38f07210d","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:04.1776936+06:00","level":"INFO","traceId":"27d764ec-b75b-4989-a14d-7cd38f07210d","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:04.1776936+06:00","level":"INFO","traceId":"27d764ec-b75b-4989-a14d-7cd38f07210d","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:04.1776936+06:00","level":"INFO","traceId":"27d764ec-b75b-4989-a14d-7cd38f07210d","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:04.670596+06:00","level":"INFO","traceId":"0f468e48-80f4-4357-9d53-62e56f187686","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:04.6716007+06:00","level":"INFO","traceId":"0f468e48-80f4-4357-9d53-62e56f187686","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:04.676601+06:00","level":"INFO","traceId":"0f468e48-80f4-4357-9d53-62e56f187686","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:04.6786004+06:00","level":"INFO","traceId":"0f468e48-80f4-4357-9d53-62e56f187686","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:04.6786004+06:00","level":"INFO","traceId":"0f468e48-80f4-4357-9d53-62e56f187686","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:05.0162299+06:00","level":"INFO","traceId":"2a581db0-636b-4c8d-b859-b5f439b65a28","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:05.0162299+06:00","level":"INFO","traceId":"2a581db0-636b-4c8d-b859-b5f439b65a28","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:05.0225863+06:00","level":"INFO","traceId":"2a581db0-636b-4c8d-b859-b5f439b65a28","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:05.0241489+06:00","level":"INFO","traceId":"2a581db0-636b-4c8d-b859-b5f439b65a28","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:05.0241489+06:00","level":"INFO","traceId":"2a581db0-636b-4c8d-b859-b5f439b65a28","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:05.3434601+06:00","level":"INFO","traceId":"ab03d56b-adad-4df4-9048-60603f9cb997","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:05.3434601+06:00","level":"INFO","traceId":"ab03d56b-adad-4df4-9048-60603f9cb997","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:05.3489629+06:00","level":"INFO","traceId":"ab03d56b-adad-4df4-9048-60603f9cb997","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:05.349967+06:00","level":"INFO","traceId":"ab03d56b-adad-4df4-9048-60603f9cb997","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:05.349967+06:00","level":"INFO","traceId":"ab03d56b-adad-4df4-9048-60603f9cb997","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:05.6417887+06:00","level":"INFO","traceId":"8d25df11-3941-4d09-993f-7803d57357b6","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:05.6417887+06:00","level":"INFO","traceId":"8d25df11-3941-4d09-993f-7803d57357b6","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:05.6467899+06:00","level":"INFO","traceId":"8d25df11-3941-4d09-993f-7803d57357b6","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:05.6490673+06:00","level":"INFO","traceId":"8d25df11-3941-4d09-993f-7803d57357b6","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:05.6490673+06:00","level":"INFO","traceId":"8d25df11-3941-4d09-993f-7803d57357b6","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:05.9826125+06:00","level":"INFO","traceId":"ef2acd45-23bb-40c4-b3ff-2320c2602c6c","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:05.9826125+06:00","level":"INFO","traceId":"ef2acd45-23bb-40c4-b3ff-2320c2602c6c","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:05.9881227+06:00","level":"INFO","traceId":"ef2acd45-23bb-40c4-b3ff-2320c2602c6c","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:05.9891231+06:00","level":"INFO","traceId":"ef2acd45-23bb-40c4-b3ff-2320c2602c6c","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:05.9891231+06:00","level":"INFO","traceId":"ef2acd45-23bb-40c4-b3ff-2320c2602c6c","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:06.3296751+06:00","level":"INFO","traceId":"b2755e9b-8a1b-4a38-b9ec-1adb6c718c11","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:06.3296751+06:00","level":"INFO","traceId":"b2755e9b-8a1b-4a38-b9ec-1adb6c718c11","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:06.3346787+06:00","level":"INFO","traceId":"b2755e9b-8a1b-4a38-b9ec-1adb6c718c11","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:06.3367152+06:00","level":"INFO","traceId":"b2755e9b-8a1b-4a38-b9ec-1adb6c718c11","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:06.3367152+06:00","level":"INFO","traceId":"b2755e9b-8a1b-4a38-b9ec-1adb6c718c11","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:24:06.6575449+06:00","level":"INFO","traceId":"c1f89bbe-6f2d-472e-af60-442b3d991bab","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:24:06.6575449+06:00","level":"INFO","traceId":"c1f89bbe-6f2d-472e-af60-442b3d991bab","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:24:06.663049+06:00","level":"INFO","traceId":"c1f89bbe-6f2d-472e-af60-442b3d991bab","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:06.664053+06:00","level":"INFO","traceId":"c1f89bbe-6f2d-472e-af60-442b3d991bab","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:24:06.664053+06:00","level":"INFO","traceId":"c1f89bbe-6f2d-472e-af60-442b3d991bab","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:30:58.8476086+06:00","level":"INFO","traceId":"e43011d9-b336-427d-b2fa-7f50ee3bc2d0","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:30:58.8486128+06:00","level":"INFO","traceId":"e43011d9-b336-427d-b2fa-7f50ee3bc2d0","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:30:58.8561194+06:00","level":"INFO","traceId":"e43011d9-b336-427d-b2fa-7f50ee3bc2d0","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:30:58.8591585+06:00","level":"INFO","traceId":"e43011d9-b336-427d-b2fa-7f50ee3bc2d0","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:30:58.8591585+06:00","level":"INFO","traceId":"e43011d9-b336-427d-b2fa-7f50ee3bc2d0","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:30:59.4076522+06:00","level":"INFO","traceId":"807468d6-ca09-495f-a295-c8b7d57efff3","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:30:59.4076522+06:00","level":"INFO","traceId":"807468d6-ca09-495f-a295-c8b7d57efff3","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:30:59.412656+06:00","level":"INFO","traceId":"807468d6-ca09-495f-a295-c8b7d57efff3","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:30:59.4146971+06:00","level":"INFO","traceId":"807468d6-ca09-495f-a295-c8b7d57efff3","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:30:59.4146971+06:00","level":"INFO","traceId":"807468d6-ca09-495f-a295-c8b7d57efff3","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:30:59.7493131+06:00","level":"INFO","traceId":"3bd27493-e373-4581-b93c-5920aee8da8a","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:30:59.7493131+06:00","level":"INFO","traceId":"3bd27493-e373-4581-b93c-5920aee8da8a","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:30:59.7548246+06:00","level":"INFO","traceId":"3bd27493-e373-4581-b93c-5920aee8da8a","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:30:59.7558222+06:00","level":"INFO","traceId":"3bd27493-e373-4581-b93c-5920aee8da8a","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:30:59.7558222+06:00","level":"INFO","traceId":"3bd27493-e373-4581-b93c-5920aee8da8a","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:00.7600437+06:00","level":"INFO","traceId":"a8fe44d2-c9fe-4425-8094-487910ddbba5","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:00.7600437+06:00","level":"INFO","traceId":"a8fe44d2-c9fe-4425-8094-487910ddbba5","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:00.7660422+06:00","level":"INFO","traceId":"a8fe44d2-c9fe-4425-8094-487910ddbba5","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:00.7670441+06:00","level":"INFO","traceId":"a8fe44d2-c9fe-4425-8094-487910ddbba5","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:00.7670441+06:00","level":"INFO","traceId":"a8fe44d2-c9fe-4425-8094-487910ddbba5","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:01.2279005+06:00","level":"INFO","traceId":"24526fe1-5332-49a0-b881-c0a2c01c3d90","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:01.2279005+06:00","level":"INFO","traceId":"24526fe1-5332-49a0-b881-c0a2c01c3d90","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:01.2330621+06:00","level":"INFO","traceId":"24526fe1-5332-49a0-b881-c0a2c01c3d90","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:01.2346054+06:00","level":"INFO","traceId":"24526fe1-5332-49a0-b881-c0a2c01c3d90","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:01.2346054+06:00","level":"INFO","traceId":"24526fe1-5332-49a0-b881-c0a2c01c3d90","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:01.6300902+06:00","level":"INFO","traceId":"a81d9e98-76e9-40f7-94fb-c53c1b3234c5","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:01.6300902+06:00","level":"INFO","traceId":"a81d9e98-76e9-40f7-94fb-c53c1b3234c5","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:01.6355984+06:00","level":"INFO","traceId":"a81d9e98-76e9-40f7-94fb-c53c1b3234c5","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:01.6375996+06:00","level":"INFO","traceId":"a81d9e98-76e9-40f7-94fb-c53c1b3234c5","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:01.6375996+06:00","level":"INFO","traceId":"a81d9e98-76e9-40f7-94fb-c53c1b3234c5","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:24.5465156+06:00","level":"INFO","traceId":"24cb9c97-da3a-4634-a5d9-b6afdddcc738","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:24.5465156+06:00","level":"INFO","traceId":"24cb9c97-da3a-4634-a5d9-b6afdddcc738","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:24.5520264+06:00","level":"INFO","traceId":"24cb9c97-da3a-4634-a5d9-b6afdddcc738","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:24.5530265+06:00","level":"INFO","traceId":"24cb9c97-da3a-4634-a5d9-b6afdddcc738","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:24.5530265+06:00","level":"INFO","traceId":"24cb9c97-da3a-4634-a5d9-b6afdddcc738","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:25.0440489+06:00","level":"INFO","traceId":"fca57d28-93fd-45a6-8c30-0c81324a8e74","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:25.0440489+06:00","level":"INFO","traceId":"fca57d28-93fd-45a6-8c30-0c81324a8e74","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:25.0490682+06:00","level":"INFO","traceId":"fca57d28-93fd-45a6-8c30-0c81324a8e74","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:25.0500696+06:00","level":"INFO","traceId":"fca57d28-93fd-45a6-8c30-0c81324a8e74","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:25.0500696+06:00","level":"INFO","traceId":"fca57d28-93fd-45a6-8c30-0c81324a8e74","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:25.4169198+06:00","level":"INFO","traceId":"a9f785e2-9524-4d77-b1e9-a67c51bcc628","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:25.4169198+06:00","level":"INFO","traceId":"a9f785e2-9524-4d77-b1e9-a67c51bcc628","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:25.4214274+06:00","level":"INFO","traceId":"a9f785e2-9524-4d77-b1e9-a67c51bcc628","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:25.4229329+06:00","level":"INFO","traceId":"a9f785e2-9524-4d77-b1e9-a67c51bcc628","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:25.4229329+06:00","level":"INFO","traceId":"a9f785e2-9524-4d77-b1e9-a67c51bcc628","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:25.7905525+06:00","level":"INFO","traceId":"d41c553d-bd8b-49e9-b327-d461a5e15904","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:25.7905525+06:00","level":"INFO","traceId":"d41c553d-bd8b-49e9-b327-d461a5e15904","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:25.7955578+06:00","level":"INFO","traceId":"d41c553d-bd8b-49e9-b327-d461a5e15904","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:25.7965575+06:00","level":"INFO","traceId":"d41c553d-bd8b-49e9-b327-d461a5e15904","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:25.7965575+06:00","level":"INFO","traceId":"d41c553d-bd8b-49e9-b327-d461a5e15904","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:26.1185727+06:00","level":"INFO","traceId":"f21d17ca-0dda-42bd-af11-5434f82d7eda","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:26.1185727+06:00","level":"INFO","traceId":"f21d17ca-0dda-42bd-af11-5434f82d7eda","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:26.1230818+06:00","level":"INFO","traceId":"f21d17ca-0dda-42bd-af11-5434f82d7eda","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:26.125087+06:00","level":"INFO","traceId":"f21d17ca-0dda-42bd-af11-5434f82d7eda","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:26.125087+06:00","level":"INFO","traceId":"f21d17ca-0dda-42bd-af11-5434f82d7eda","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:26.4483938+06:00","level":"INFO","traceId":"50b2e4a4-f793-4c7d-94f5-7665497fbe70","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:26.4483938+06:00","level":"INFO","traceId":"50b2e4a4-f793-4c7d-94f5-7665497fbe70","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:26.453428+06:00","level":"INFO","traceId":"50b2e4a4-f793-4c7d-94f5-7665497fbe70","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:26.4554281+06:00","level":"INFO","traceId":"50b2e4a4-f793-4c7d-94f5-7665497fbe70","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:26.4554281+06:00","level":"INFO","traceId":"50b2e4a4-f793-4c7d-94f5-7665497fbe70","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:26.8081801+06:00","level":"INFO","traceId":"082b3244-5760-4c18-b6c3-6c5acb498a8b","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:26.8081801+06:00","level":"INFO","traceId":"082b3244-5760-4c18-b6c3-6c5acb498a8b","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:26.8121848+06:00","level":"INFO","traceId":"082b3244-5760-4c18-b6c3-6c5acb498a8b","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:26.8142571+06:00","level":"INFO","traceId":"082b3244-5760-4c18-b6c3-6c5acb498a8b","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:26.8142571+06:00","level":"INFO","traceId":"082b3244-5760-4c18-b6c3-6c5acb498a8b","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:27.1191166+06:00","level":"INFO","traceId":"0bcb9832-3523-4ca7-856e-5a2acd4c048a","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:27.1191166+06:00","level":"INFO","traceId":"0bcb9832-3523-4ca7-856e-5a2acd4c048a","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:27.1236236+06:00","level":"INFO","traceId":"0bcb9832-3523-4ca7-856e-5a2acd4c048a","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:27.1246233+06:00","level":"INFO","traceId":"0bcb9832-3523-4ca7-856e-5a2acd4c048a","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:27.1246233+06:00","level":"INFO","traceId":"0bcb9832-3523-4ca7-856e-5a2acd4c048a","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:31:28.9082945+06:00","level":"INFO","traceId":"2af0a00e-0f8a-4126-b49a-3fbfaf6784ee","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:31:28.9082945+06:00","level":"INFO","traceId":"2af0a00e-0f8a-4126-b49a-3fbfaf6784ee","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:31:28.9128616+06:00","level":"INFO","traceId":"2af0a00e-0f8a-4126-b49a-3fbfaf6784ee","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:28.9138668+06:00","level":"INFO","traceId":"2af0a00e-0f8a-4126-b49a-3fbfaf6784ee","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:31:28.9138668+06:00","level":"INFO","traceId":"2af0a00e-0f8a-4126-b49a-3fbfaf6784ee","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:07.5159279+06:00","level":"INFO","traceId":"261828bf-3b3d-42da-8f07-3227f946f72b","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:07.5159279+06:00","level":"INFO","traceId":"261828bf-3b3d-42da-8f07-3227f946f72b","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:07.5206542+06:00","level":"INFO","traceId":"261828bf-3b3d-42da-8f07-3227f946f72b","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:07.5216996+06:00","level":"INFO","traceId":"261828bf-3b3d-42da-8f07-3227f946f72b","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:07.5216996+06:00","level":"INFO","traceId":"261828bf-3b3d-42da-8f07-3227f946f72b","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:07.999947+06:00","level":"INFO","traceId":"e9320be3-4695-4cfd-b409-cd5670b90f8f","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:08.0009515+06:00","level":"INFO","traceId":"e9320be3-4695-4cfd-b409-cd5670b90f8f","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:08.0039517+06:00","level":"INFO","traceId":"e9320be3-4695-4cfd-b409-cd5670b90f8f","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:08.0064642+06:00","level":"INFO","traceId":"e9320be3-4695-4cfd-b409-cd5670b90f8f","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:08.0064642+06:00","level":"INFO","traceId":"e9320be3-4695-4cfd-b409-cd5670b90f8f","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:36.4082055+06:00","level":"INFO","traceId":"8e1635c1-90db-4d04-b17c-0c146b35641c","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:36.4082055+06:00","level":"INFO","traceId":"8e1635c1-90db-4d04-b17c-0c146b35641c","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:36.4133337+06:00","level":"INFO","traceId":"8e1635c1-90db-4d04-b17c-0c146b35641c","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:36.4143325+06:00","level":"INFO","traceId":"8e1635c1-90db-4d04-b17c-0c146b35641c","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:36.4143325+06:00","level":"INFO","traceId":"8e1635c1-90db-4d04-b17c-0c146b35641c","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:36.8733127+06:00","level":"INFO","traceId":"d3f1b798-bb4f-4e17-8ccc-f33cc149aee4","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:36.874312+06:00","level":"INFO","traceId":"d3f1b798-bb4f-4e17-8ccc-f33cc149aee4","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:36.8778168+06:00","level":"INFO","traceId":"d3f1b798-bb4f-4e17-8ccc-f33cc149aee4","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:36.8778168+06:00","level":"INFO","traceId":"d3f1b798-bb4f-4e17-8ccc-f33cc149aee4","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:36.8778168+06:00","level":"INFO","traceId":"d3f1b798-bb4f-4e17-8ccc-f33cc149aee4","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:37.3579884+06:00","level":"INFO","traceId":"56e302f6-e9b7-4d78-9fbe-39cda863d2b4","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:37.3579884+06:00","level":"INFO","traceId":"56e302f6-e9b7-4d78-9fbe-39cda863d2b4","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:37.3614964+06:00","level":"INFO","traceId":"56e302f6-e9b7-4d78-9fbe-39cda863d2b4","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:37.3624962+06:00","level":"INFO","traceId":"56e302f6-e9b7-4d78-9fbe-39cda863d2b4","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:37.3624962+06:00","level":"INFO","traceId":"56e302f6-e9b7-4d78-9fbe-39cda863d2b4","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:37.7448475+06:00","level":"INFO","traceId":"4a0e0c4d-d95e-444d-bf1a-97961c3831db","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:37.7448475+06:00","level":"INFO","traceId":"4a0e0c4d-d95e-444d-bf1a-97961c3831db","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:37.7478463+06:00","level":"INFO","traceId":"4a0e0c4d-d95e-444d-bf1a-97961c3831db","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:37.7494983+06:00","level":"INFO","traceId":"4a0e0c4d-d95e-444d-bf1a-97961c3831db","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:37.7494983+06:00","level":"INFO","traceId":"4a0e0c4d-d95e-444d-bf1a-97961c3831db","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:38.1205859+06:00","level":"INFO","traceId":"b4823949-bf6d-44ca-8fb8-7ce371e6a3e1","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:38.1205859+06:00","level":"INFO","traceId":"b4823949-bf6d-44ca-8fb8-7ce371e6a3e1","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:38.1245858+06:00","level":"INFO","traceId":"b4823949-bf6d-44ca-8fb8-7ce371e6a3e1","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:38.1255858+06:00","level":"INFO","traceId":"b4823949-bf6d-44ca-8fb8-7ce371e6a3e1","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:38.1255858+06:00","level":"INFO","traceId":"b4823949-bf6d-44ca-8fb8-7ce371e6a3e1","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:38.4794363+06:00","level":"INFO","traceId":"2ae8db33-746b-4680-8a53-5cff7a0c7179","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:38.4794363+06:00","level":"INFO","traceId":"2ae8db33-746b-4680-8a53-5cff7a0c7179","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:38.4829413+06:00","level":"INFO","traceId":"2ae8db33-746b-4680-8a53-5cff7a0c7179","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:38.4844435+06:00","level":"INFO","traceId":"2ae8db33-746b-4680-8a53-5cff7a0c7179","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:38.4844435+06:00","level":"INFO","traceId":"2ae8db33-746b-4680-8a53-5cff7a0c7179","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:32:38.8541789+06:00","level":"INFO","traceId":"bc76e9b2-7aa1-47cc-b6db-c933fc0b56e4","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:32:38.8541789+06:00","level":"INFO","traceId":"bc76e9b2-7aa1-47cc-b6db-c933fc0b56e4","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:32:38.8591925+06:00","level":"INFO","traceId":"bc76e9b2-7aa1-47cc-b6db-c933fc0b56e4","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:38.8597065+06:00","level":"INFO","traceId":"bc76e9b2-7aa1-47cc-b6db-c933fc0b56e4","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:32:38.8607105+06:00","level":"INFO","traceId":"bc76e9b2-7aa1-47cc-b6db-c933fc0b56e4","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:41:26.5889766+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T02:41:26.5960619+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T02:41:27.8167278+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 3064 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T02:41:27.8212413+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T02:41:28.1998624+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T02:41:28.2059894+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T02:41:28.2059894+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T02:41:28.2059894+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T02:41:28.2235958+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T02:41:28.2245964+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 385 ms"}
+{"@timestamp":"2025-07-29T02:41:28.3777421+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T02:41:28.3895032+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T02:41:28.393506+06:00","level":"INFO","message":"Started ApiGatewayApplication in 0.901 seconds (process running for 1.153)"}
+{"@timestamp":"2025-07-29T02:41:37.7523963+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T02:41:37.7523963+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T02:41:37.7523963+06:00","level":"INFO","message":"Completed initialization in 0 ms"}
+{"@timestamp":"2025-07-29T02:41:37.7648511+06:00","level":"INFO","traceId":"c37a7b55-ecc1-4f66-acb6-8f7818517f86","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:41:37.7648511+06:00","level":"INFO","traceId":"c37a7b55-ecc1-4f66-acb6-8f7818517f86","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:41:37.9676605+06:00","level":"INFO","traceId":"c37a7b55-ecc1-4f66-acb6-8f7818517f86","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:37.9707769+06:00","level":"INFO","traceId":"c37a7b55-ecc1-4f66-acb6-8f7818517f86","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:37.9707769+06:00","level":"INFO","traceId":"c37a7b55-ecc1-4f66-acb6-8f7818517f86","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:41:38.5875543+06:00","level":"INFO","traceId":"aba7339a-4628-4f8f-86d5-06c872edf942","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:41:38.5875543+06:00","level":"INFO","traceId":"aba7339a-4628-4f8f-86d5-06c872edf942","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:41:38.5935622+06:00","level":"INFO","traceId":"aba7339a-4628-4f8f-86d5-06c872edf942","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:38.5945618+06:00","level":"INFO","traceId":"aba7339a-4628-4f8f-86d5-06c872edf942","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:38.5945618+06:00","level":"INFO","traceId":"aba7339a-4628-4f8f-86d5-06c872edf942","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:41:39.2750431+06:00","level":"INFO","traceId":"4d3bcb4a-dd48-4139-9c6a-3e0f24dfe204","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:41:39.2750431+06:00","level":"INFO","traceId":"4d3bcb4a-dd48-4139-9c6a-3e0f24dfe204","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:41:39.2805536+06:00","level":"INFO","traceId":"4d3bcb4a-dd48-4139-9c6a-3e0f24dfe204","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:39.2830693+06:00","level":"INFO","traceId":"4d3bcb4a-dd48-4139-9c6a-3e0f24dfe204","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:39.2830693+06:00","level":"INFO","traceId":"4d3bcb4a-dd48-4139-9c6a-3e0f24dfe204","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:41:39.7217195+06:00","level":"INFO","traceId":"4867dc4c-d6a7-4672-9ee8-d8166f18f9ac","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:41:39.7217195+06:00","level":"INFO","traceId":"4867dc4c-d6a7-4672-9ee8-d8166f18f9ac","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:41:39.72774+06:00","level":"INFO","traceId":"4867dc4c-d6a7-4672-9ee8-d8166f18f9ac","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:39.7308914+06:00","level":"INFO","traceId":"4867dc4c-d6a7-4672-9ee8-d8166f18f9ac","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:39.7308914+06:00","level":"INFO","traceId":"4867dc4c-d6a7-4672-9ee8-d8166f18f9ac","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:41:40.0497757+06:00","level":"INFO","traceId":"46f99c7c-3f5d-4eee-b326-431b6e376b98","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:41:40.0497757+06:00","level":"INFO","traceId":"46f99c7c-3f5d-4eee-b326-431b6e376b98","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:41:40.0557899+06:00","level":"INFO","traceId":"46f99c7c-3f5d-4eee-b326-431b6e376b98","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:40.0577891+06:00","level":"INFO","traceId":"46f99c7c-3f5d-4eee-b326-431b6e376b98","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:40.0577891+06:00","level":"INFO","traceId":"46f99c7c-3f5d-4eee-b326-431b6e376b98","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:41:40.4714061+06:00","level":"INFO","traceId":"1f98e904-fcb3-4cde-aff3-876f2aae4254","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:41:40.4714061+06:00","level":"INFO","traceId":"1f98e904-fcb3-4cde-aff3-876f2aae4254","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:41:40.4764064+06:00","level":"INFO","traceId":"1f98e904-fcb3-4cde-aff3-876f2aae4254","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:40.4789178+06:00","level":"INFO","traceId":"1f98e904-fcb3-4cde-aff3-876f2aae4254","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:40.4789178+06:00","level":"INFO","traceId":"1f98e904-fcb3-4cde-aff3-876f2aae4254","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:41:40.9324336+06:00","level":"INFO","traceId":"4819200b-1e17-4639-bece-26fe3904b9ee","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:41:40.9324336+06:00","level":"INFO","traceId":"4819200b-1e17-4639-bece-26fe3904b9ee","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:41:40.9385574+06:00","level":"INFO","traceId":"4819200b-1e17-4639-bece-26fe3904b9ee","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:40.9405635+06:00","level":"INFO","traceId":"4819200b-1e17-4639-bece-26fe3904b9ee","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:40.9405635+06:00","level":"INFO","traceId":"4819200b-1e17-4639-bece-26fe3904b9ee","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:41:41.3289286+06:00","level":"INFO","traceId":"a50836b6-7b53-476f-a5b9-9bd8399db7db","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:41:41.3289286+06:00","level":"INFO","traceId":"a50836b6-7b53-476f-a5b9-9bd8399db7db","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:41:41.3359494+06:00","level":"INFO","traceId":"a50836b6-7b53-476f-a5b9-9bd8399db7db","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:41.3379488+06:00","level":"INFO","traceId":"a50836b6-7b53-476f-a5b9-9bd8399db7db","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:41:41.3409909+06:00","level":"INFO","traceId":"a50836b6-7b53-476f-a5b9-9bd8399db7db","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:46:41.9368051+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T02:46:41.9471448+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T02:46:43.1275196+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 23404 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T02:46:43.1310274+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T02:46:43.4896202+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T02:46:43.4946406+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T02:46:43.4956399+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T02:46:43.4956399+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T02:46:43.5142391+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T02:46:43.5142391+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 361 ms"}
+{"@timestamp":"2025-07-29T02:46:43.6693444+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T02:46:43.6774915+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T02:46:43.6804939+06:00","level":"INFO","message":"Started ApiGatewayApplication in 0.877 seconds (process running for 1.134)"}
+{"@timestamp":"2025-07-29T02:47:13.7190243+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T02:47:13.7190243+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T02:47:13.7200285+06:00","level":"INFO","message":"Completed initialization in 1 ms"}
+{"@timestamp":"2025-07-29T02:47:13.7331332+06:00","level":"INFO","traceId":"271cae2e-95da-4441-baca-e3b8cb62a1bb","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:47:13.7341391+06:00","level":"INFO","traceId":"271cae2e-95da-4441-baca-e3b8cb62a1bb","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:47:13.7783618+06:00","level":"INFO","traceId":"271cae2e-95da-4441-baca-e3b8cb62a1bb","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:13.7818716+06:00","level":"INFO","traceId":"271cae2e-95da-4441-baca-e3b8cb62a1bb","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:13.7818716+06:00","level":"INFO","traceId":"271cae2e-95da-4441-baca-e3b8cb62a1bb","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:47:14.4239962+06:00","level":"INFO","traceId":"c68c21b7-58e6-49e3-90c7-c5d76e8b488e","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:47:14.4239962+06:00","level":"INFO","traceId":"c68c21b7-58e6-49e3-90c7-c5d76e8b488e","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:47:14.4305003+06:00","level":"INFO","traceId":"c68c21b7-58e6-49e3-90c7-c5d76e8b488e","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:14.4330077+06:00","level":"INFO","traceId":"c68c21b7-58e6-49e3-90c7-c5d76e8b488e","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:14.4330077+06:00","level":"INFO","traceId":"c68c21b7-58e6-49e3-90c7-c5d76e8b488e","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:47:14.9409166+06:00","level":"INFO","traceId":"4ab2422e-d30e-493a-b44a-22b9ee74623c","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:47:14.9409166+06:00","level":"INFO","traceId":"4ab2422e-d30e-493a-b44a-22b9ee74623c","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:47:14.9460072+06:00","level":"INFO","traceId":"4ab2422e-d30e-493a-b44a-22b9ee74623c","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:14.9485163+06:00","level":"INFO","traceId":"4ab2422e-d30e-493a-b44a-22b9ee74623c","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:14.9485163+06:00","level":"INFO","traceId":"4ab2422e-d30e-493a-b44a-22b9ee74623c","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:47:15.3759839+06:00","level":"INFO","traceId":"7d8bc30b-722e-4fa8-a356-e9801358442e","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:47:15.3759839+06:00","level":"INFO","traceId":"7d8bc30b-722e-4fa8-a356-e9801358442e","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:47:15.3814918+06:00","level":"INFO","traceId":"7d8bc30b-722e-4fa8-a356-e9801358442e","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:15.3840016+06:00","level":"INFO","traceId":"7d8bc30b-722e-4fa8-a356-e9801358442e","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:15.3840016+06:00","level":"INFO","traceId":"7d8bc30b-722e-4fa8-a356-e9801358442e","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:47:15.7351348+06:00","level":"INFO","traceId":"a8389fc7-cd3f-4c62-8811-456ffa5ca729","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:47:15.7351348+06:00","level":"INFO","traceId":"a8389fc7-cd3f-4c62-8811-456ffa5ca729","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:47:15.7411372+06:00","level":"INFO","traceId":"a8389fc7-cd3f-4c62-8811-456ffa5ca729","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:15.7436389+06:00","level":"INFO","traceId":"a8389fc7-cd3f-4c62-8811-456ffa5ca729","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:15.7436389+06:00","level":"INFO","traceId":"a8389fc7-cd3f-4c62-8811-456ffa5ca729","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:47:16.13919+06:00","level":"INFO","traceId":"be1dcda6-5301-4040-ac62-aa135c0b4eaf","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:47:16.1397195+06:00","level":"INFO","traceId":"be1dcda6-5301-4040-ac62-aa135c0b4eaf","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:47:16.1451811+06:00","level":"INFO","traceId":"be1dcda6-5301-4040-ac62-aa135c0b4eaf","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:16.1473618+06:00","level":"INFO","traceId":"be1dcda6-5301-4040-ac62-aa135c0b4eaf","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:16.1473618+06:00","level":"INFO","traceId":"be1dcda6-5301-4040-ac62-aa135c0b4eaf","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:47:16.5079051+06:00","level":"INFO","traceId":"313442b7-7161-441f-9d5e-b5a0838d6928","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:47:16.5089046+06:00","level":"INFO","traceId":"313442b7-7161-441f-9d5e-b5a0838d6928","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:47:16.5144148+06:00","level":"INFO","traceId":"313442b7-7161-441f-9d5e-b5a0838d6928","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:16.515977+06:00","level":"INFO","traceId":"313442b7-7161-441f-9d5e-b5a0838d6928","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:47:16.515977+06:00","level":"INFO","traceId":"313442b7-7161-441f-9d5e-b5a0838d6928","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:50:00.1825946+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T02:50:00.1887144+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T02:50:01.2855989+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 3376 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T02:50:01.2896737+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T02:50:01.6555303+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T02:50:01.6614249+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T02:50:01.6624252+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T02:50:01.6624252+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T02:50:01.6804598+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T02:50:01.6804598+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 370 ms"}
+{"@timestamp":"2025-07-29T02:50:01.8311954+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T02:50:01.8402752+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T02:50:01.8432798+06:00","level":"INFO","message":"Started ApiGatewayApplication in 0.877 seconds (process running for 1.118)"}
+{"@timestamp":"2025-07-29T02:50:18.5367173+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T02:50:18.5377168+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T02:50:18.5377168+06:00","level":"INFO","message":"Completed initialization in 0 ms"}
+{"@timestamp":"2025-07-29T02:50:18.5490594+06:00","level":"INFO","traceId":"d8b59f63-d054-4560-8a93-fb5fc3e733f2","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:50:18.5490594+06:00","level":"INFO","traceId":"d8b59f63-d054-4560-8a93-fb5fc3e733f2","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:50:18.7469888+06:00","level":"INFO","traceId":"d8b59f63-d054-4560-8a93-fb5fc3e733f2","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:50:18.7503503+06:00","level":"INFO","traceId":"d8b59f63-d054-4560-8a93-fb5fc3e733f2","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:50:18.7503503+06:00","level":"INFO","traceId":"d8b59f63-d054-4560-8a93-fb5fc3e733f2","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:50:26.2061222+06:00","level":"INFO","traceId":"279ea0ae-6c9a-4d3e-a821-0210ef351baa","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:50:26.2061222+06:00","level":"INFO","traceId":"279ea0ae-6c9a-4d3e-a821-0210ef351baa","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:50:26.211636+06:00","level":"INFO","traceId":"279ea0ae-6c9a-4d3e-a821-0210ef351baa","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:50:26.2142825+06:00","level":"INFO","traceId":"279ea0ae-6c9a-4d3e-a821-0210ef351baa","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:50:26.2142825+06:00","level":"INFO","traceId":"279ea0ae-6c9a-4d3e-a821-0210ef351baa","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:50:26.8113396+06:00","level":"INFO","traceId":"10804ad5-def6-4278-8089-89ec16971903","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:50:26.8123403+06:00","level":"INFO","traceId":"10804ad5-def6-4278-8089-89ec16971903","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:50:26.8168765+06:00","level":"INFO","traceId":"10804ad5-def6-4278-8089-89ec16971903","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:50:26.8194223+06:00","level":"INFO","traceId":"10804ad5-def6-4278-8089-89ec16971903","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:50:26.8194223+06:00","level":"INFO","traceId":"10804ad5-def6-4278-8089-89ec16971903","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:56:48.127314+06:00","level":"INFO","traceId":"580e07db-dc68-4a27-a622-b796262dd57a","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:56:48.127314+06:00","level":"INFO","traceId":"580e07db-dc68-4a27-a622-b796262dd57a","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:56:48.2173099+06:00","level":"INFO","traceId":"580e07db-dc68-4a27-a622-b796262dd57a","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:56:48.2203102+06:00","level":"INFO","traceId":"580e07db-dc68-4a27-a622-b796262dd57a","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:56:48.2203102+06:00","level":"INFO","traceId":"580e07db-dc68-4a27-a622-b796262dd57a","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:56:48.8878666+06:00","level":"INFO","traceId":"19af18c4-6df2-4ae2-8cf4-5361c48be4c2","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:56:48.8888665+06:00","level":"INFO","traceId":"19af18c4-6df2-4ae2-8cf4-5361c48be4c2","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:56:48.8938796+06:00","level":"INFO","traceId":"19af18c4-6df2-4ae2-8cf4-5361c48be4c2","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:56:48.8963874+06:00","level":"INFO","traceId":"19af18c4-6df2-4ae2-8cf4-5361c48be4c2","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:56:48.8963874+06:00","level":"INFO","traceId":"19af18c4-6df2-4ae2-8cf4-5361c48be4c2","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T02:56:49.4669977+06:00","level":"INFO","traceId":"74053bf4-95a1-4b0f-8a5a-01ef7575478d","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T02:56:49.4669977+06:00","level":"INFO","traceId":"74053bf4-95a1-4b0f-8a5a-01ef7575478d","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T02:56:49.4735876+06:00","level":"INFO","traceId":"74053bf4-95a1-4b0f-8a5a-01ef7575478d","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T02:56:49.4765921+06:00","level":"INFO","traceId":"74053bf4-95a1-4b0f-8a5a-01ef7575478d","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T02:56:49.4765921+06:00","level":"INFO","traceId":"74053bf4-95a1-4b0f-8a5a-01ef7575478d","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:11:27.6355469+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T03:11:27.6410521+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T03:11:28.7835973+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 36284 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T03:11:28.7881031+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T03:11:29.160527+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T03:11:29.1660617+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T03:11:29.1666173+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T03:11:29.1666173+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T03:11:29.1875568+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T03:11:29.1875568+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 371 ms"}
+{"@timestamp":"2025-07-29T03:11:29.3299685+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T03:11:29.338987+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T03:11:29.3415477+06:00","level":"INFO","message":"Started ApiGatewayApplication in 0.885 seconds (process running for 1.163)"}
+{"@timestamp":"2025-07-29T03:11:51.5790064+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T03:11:51.5790064+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T03:11:51.5795217+06:00","level":"INFO","message":"Completed initialization in 0 ms"}
+{"@timestamp":"2025-07-29T03:11:51.5912506+06:00","level":"INFO","traceId":"73fc92e1-832c-4d93-ada2-73c986940796","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:11:51.5912506+06:00","level":"INFO","traceId":"73fc92e1-832c-4d93-ada2-73c986940796","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:11:51.7947263+06:00","level":"INFO","traceId":"73fc92e1-832c-4d93-ada2-73c986940796","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:11:51.7988113+06:00","level":"INFO","traceId":"73fc92e1-832c-4d93-ada2-73c986940796","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:11:51.7988113+06:00","level":"INFO","traceId":"73fc92e1-832c-4d93-ada2-73c986940796","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:11:52.6639138+06:00","level":"INFO","traceId":"fd915fad-31bb-4d42-83e9-cb8be7e0e1c7","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:11:52.6639138+06:00","level":"INFO","traceId":"fd915fad-31bb-4d42-83e9-cb8be7e0e1c7","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:11:52.674314+06:00","level":"INFO","traceId":"fd915fad-31bb-4d42-83e9-cb8be7e0e1c7","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:11:52.6769004+06:00","level":"INFO","traceId":"fd915fad-31bb-4d42-83e9-cb8be7e0e1c7","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:11:52.6769004+06:00","level":"INFO","traceId":"fd915fad-31bb-4d42-83e9-cb8be7e0e1c7","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:13:21.536233+06:00","level":"INFO","traceId":"4c670662-1a9c-42ed-9eba-dc84af404cd6","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:13:21.5372343+06:00","level":"INFO","traceId":"4c670662-1a9c-42ed-9eba-dc84af404cd6","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:13:21.618585+06:00","level":"INFO","traceId":"4c670662-1a9c-42ed-9eba-dc84af404cd6","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:13:21.6215896+06:00","level":"INFO","traceId":"4c670662-1a9c-42ed-9eba-dc84af404cd6","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:13:21.6215896+06:00","level":"INFO","traceId":"4c670662-1a9c-42ed-9eba-dc84af404cd6","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:13:22.2528374+06:00","level":"INFO","traceId":"b761cf61-8a10-4e97-878a-5eba63b3a7c0","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:13:22.2528374+06:00","level":"INFO","traceId":"b761cf61-8a10-4e97-878a-5eba63b3a7c0","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:13:22.2586773+06:00","level":"INFO","traceId":"b761cf61-8a10-4e97-878a-5eba63b3a7c0","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:13:22.2606783+06:00","level":"INFO","traceId":"b761cf61-8a10-4e97-878a-5eba63b3a7c0","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:13:22.2606783+06:00","level":"INFO","traceId":"b761cf61-8a10-4e97-878a-5eba63b3a7c0","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:13:22.7817987+06:00","level":"INFO","traceId":"985c00f9-b827-42b0-9e66-7b6278076a43","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:13:22.782797+06:00","level":"INFO","traceId":"985c00f9-b827-42b0-9e66-7b6278076a43","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:13:22.788307+06:00","level":"INFO","traceId":"985c00f9-b827-42b0-9e66-7b6278076a43","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:13:22.7904076+06:00","level":"INFO","traceId":"985c00f9-b827-42b0-9e66-7b6278076a43","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:13:22.7904076+06:00","level":"INFO","traceId":"985c00f9-b827-42b0-9e66-7b6278076a43","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:13:23.2519401+06:00","level":"INFO","traceId":"da163e7e-04a6-42e2-b4f0-aad44254229c","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:13:23.2519401+06:00","level":"INFO","traceId":"da163e7e-04a6-42e2-b4f0-aad44254229c","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:13:23.2574427+06:00","level":"INFO","traceId":"da163e7e-04a6-42e2-b4f0-aad44254229c","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:13:23.2594489+06:00","level":"INFO","traceId":"da163e7e-04a6-42e2-b4f0-aad44254229c","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:13:23.2594489+06:00","level":"INFO","traceId":"da163e7e-04a6-42e2-b4f0-aad44254229c","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:16:19.5922286+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T03:16:19.6002259+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T03:16:20.9601285+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 20268 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T03:16:20.9651559+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T03:16:21.4053339+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T03:16:21.4118559+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T03:16:21.4128641+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T03:16:21.4128641+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T03:16:21.4360823+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T03:16:21.4360823+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 448 ms"}
+{"@timestamp":"2025-07-29T03:16:21.6318047+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T03:16:21.6419591+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T03:16:21.6474812+06:00","level":"INFO","message":"Started ApiGatewayApplication in 1.115 seconds (process running for 1.475)"}
+{"@timestamp":"2025-07-29T03:16:29.2783235+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T03:16:29.2783235+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T03:16:29.2783235+06:00","level":"INFO","message":"Completed initialization in 0 ms"}
+{"@timestamp":"2025-07-29T03:16:29.2934448+06:00","level":"INFO","traceId":"301dd328-75c1-4fa4-b265-ddc5a80eb0fd","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:16:29.2934448+06:00","level":"INFO","traceId":"301dd328-75c1-4fa4-b265-ddc5a80eb0fd","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:16:29.4950407+06:00","level":"INFO","traceId":"301dd328-75c1-4fa4-b265-ddc5a80eb0fd","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:16:29.4980434+06:00","level":"INFO","traceId":"301dd328-75c1-4fa4-b265-ddc5a80eb0fd","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:16:29.4980434+06:00","level":"INFO","traceId":"301dd328-75c1-4fa4-b265-ddc5a80eb0fd","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:18:26.5249034+06:00","level":"INFO","traceId":"9ed60412-e0c7-479c-be88-9be379252da9","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:18:26.5249034+06:00","level":"INFO","traceId":"9ed60412-e0c7-479c-be88-9be379252da9","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:18:26.5346029+06:00","level":"INFO","traceId":"9ed60412-e0c7-479c-be88-9be379252da9","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:18:26.5366024+06:00","level":"INFO","traceId":"9ed60412-e0c7-479c-be88-9be379252da9","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:18:26.5376027+06:00","level":"INFO","traceId":"9ed60412-e0c7-479c-be88-9be379252da9","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:20:10.8314968+06:00","level":"INFO","traceId":"410fdc26-e74c-4249-8777-160dea0ac2b8","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:20:10.8314968+06:00","level":"INFO","traceId":"410fdc26-e74c-4249-8777-160dea0ac2b8","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:20:10.8385813+06:00","level":"INFO","traceId":"410fdc26-e74c-4249-8777-160dea0ac2b8","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:20:10.8415807+06:00","level":"INFO","traceId":"410fdc26-e74c-4249-8777-160dea0ac2b8","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:20:10.8415807+06:00","level":"INFO","traceId":"410fdc26-e74c-4249-8777-160dea0ac2b8","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:20:28.077405+06:00","level":"INFO","traceId":"f4b5cf37-33dd-4ce0-b909-a9917756f660","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:20:28.077405+06:00","level":"INFO","traceId":"f4b5cf37-33dd-4ce0-b909-a9917756f660","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:20:28.0824037+06:00","level":"INFO","traceId":"f4b5cf37-33dd-4ce0-b909-a9917756f660","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:20:28.0839072+06:00","level":"INFO","traceId":"f4b5cf37-33dd-4ce0-b909-a9917756f660","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:20:28.0839072+06:00","level":"INFO","traceId":"f4b5cf37-33dd-4ce0-b909-a9917756f660","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:20:28.6342404+06:00","level":"INFO","traceId":"4743ebb1-1c94-47e1-887f-acff8be23f4f","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:20:28.6342404+06:00","level":"INFO","traceId":"4743ebb1-1c94-47e1-887f-acff8be23f4f","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:20:28.6394438+06:00","level":"INFO","traceId":"4743ebb1-1c94-47e1-887f-acff8be23f4f","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:20:28.6415159+06:00","level":"INFO","traceId":"4743ebb1-1c94-47e1-887f-acff8be23f4f","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:20:28.6415159+06:00","level":"INFO","traceId":"4743ebb1-1c94-47e1-887f-acff8be23f4f","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:20:29.1463425+06:00","level":"INFO","traceId":"c91b372b-f7ff-498d-b202-3c5ff5b8a6f2","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:20:29.1463425+06:00","level":"INFO","traceId":"c91b372b-f7ff-498d-b202-3c5ff5b8a6f2","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:20:29.1525695+06:00","level":"INFO","traceId":"c91b372b-f7ff-498d-b202-3c5ff5b8a6f2","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:20:29.1557172+06:00","level":"INFO","traceId":"c91b372b-f7ff-498d-b202-3c5ff5b8a6f2","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:20:29.1557172+06:00","level":"INFO","traceId":"c91b372b-f7ff-498d-b202-3c5ff5b8a6f2","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:22:33.3514796+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T03:22:33.3624872+06:00","level":"INFO","message":"Graceful shutdown complete"}
+{"@timestamp":"2025-07-29T03:22:34.9883633+06:00","level":"INFO","message":"Starting ApiGatewayApplication using Java 24.0.1 with PID 12776 (C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway\\build\\classes\\java\\main started by maste in C:\\Users\\maste\\Desktop\\Projects\\Ai-hackathon\\ecommerce-project\\api-gateway)"}
+{"@timestamp":"2025-07-29T03:22:34.9934247+06:00","level":"INFO","message":"No active profile set, falling back to 1 default profile: \"default\""}
+{"@timestamp":"2025-07-29T03:22:35.6167631+06:00","level":"INFO","message":"Tomcat initialized with port 8000 (http)"}
+{"@timestamp":"2025-07-29T03:22:35.6284456+06:00","level":"INFO","message":"Initializing ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T03:22:35.6295698+06:00","level":"INFO","message":"Starting service [Tomcat]"}
+{"@timestamp":"2025-07-29T03:22:35.6295698+06:00","level":"INFO","message":"Starting Servlet engine: [Apache Tomcat/10.1.43]"}
+{"@timestamp":"2025-07-29T03:22:35.6743595+06:00","level":"INFO","message":"Initializing Spring embedded WebApplicationContext"}
+{"@timestamp":"2025-07-29T03:22:35.6743595+06:00","level":"INFO","message":"Root WebApplicationContext: initialization completed in 657 ms"}
+{"@timestamp":"2025-07-29T03:22:35.888342+06:00","level":"INFO","message":"Starting ProtocolHandler [\"http-nio-8000\"]"}
+{"@timestamp":"2025-07-29T03:22:35.9037697+06:00","level":"INFO","message":"Tomcat started on port 8000 (http) with context path '/'"}
+{"@timestamp":"2025-07-29T03:22:35.9089194+06:00","level":"INFO","message":"Started ApiGatewayApplication in 1.381 seconds (process running for 1.817)"}
+{"@timestamp":"2025-07-29T03:23:51.5308389+06:00","level":"INFO","message":"Initializing Spring DispatcherServlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T03:23:51.5308389+06:00","level":"INFO","message":"Initializing Servlet 'dispatcherServlet'"}
+{"@timestamp":"2025-07-29T03:23:51.5308389+06:00","level":"INFO","message":"Completed initialization in 0 ms"}
+{"@timestamp":"2025-07-29T03:23:51.5449719+06:00","level":"INFO","traceId":"43b90740-3f06-4903-bceb-88b2b2750bae","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:23:51.5449719+06:00","level":"INFO","traceId":"43b90740-3f06-4903-bceb-88b2b2750bae","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:23:51.7472081+06:00","level":"INFO","traceId":"43b90740-3f06-4903-bceb-88b2b2750bae","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:23:51.7502375+06:00","level":"INFO","traceId":"43b90740-3f06-4903-bceb-88b2b2750bae","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:23:51.7502375+06:00","level":"INFO","traceId":"43b90740-3f06-4903-bceb-88b2b2750bae","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:27:08.0757337+06:00","level":"INFO","traceId":"2d6feff1-1065-4b6f-964e-775231946238","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:27:08.0757337+06:00","level":"INFO","traceId":"2d6feff1-1065-4b6f-964e-775231946238","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:27:08.0837475+06:00","level":"INFO","traceId":"2d6feff1-1065-4b6f-964e-775231946238","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:27:08.0863047+06:00","level":"INFO","traceId":"2d6feff1-1065-4b6f-964e-775231946238","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:27:08.0863047+06:00","level":"INFO","traceId":"2d6feff1-1065-4b6f-964e-775231946238","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:34:11.1568712+06:00","level":"INFO","traceId":"2e1ff398-4c9f-4e00-a34c-fedd43e09fd3","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:34:11.1568712+06:00","level":"INFO","traceId":"2e1ff398-4c9f-4e00-a34c-fedd43e09fd3","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:34:11.1650224+06:00","level":"INFO","traceId":"2e1ff398-4c9f-4e00-a34c-fedd43e09fd3","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:34:11.1670265+06:00","level":"INFO","traceId":"2e1ff398-4c9f-4e00-a34c-fedd43e09fd3","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:34:11.1683737+06:00","level":"INFO","traceId":"2e1ff398-4c9f-4e00-a34c-fedd43e09fd3","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:43:03.4558713+06:00","level":"INFO","traceId":"f9d8402c-015f-4bca-ad87-bb20f4f955dc","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:43:03.4558713+06:00","level":"INFO","traceId":"f9d8402c-015f-4bca-ad87-bb20f4f955dc","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:43:03.4643784+06:00","level":"INFO","traceId":"f9d8402c-015f-4bca-ad87-bb20f4f955dc","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:43:03.4668917+06:00","level":"INFO","traceId":"f9d8402c-015f-4bca-ad87-bb20f4f955dc","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:43:03.4668917+06:00","level":"INFO","traceId":"f9d8402c-015f-4bca-ad87-bb20f4f955dc","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T03:48:35.6905352+06:00","level":"INFO","traceId":"31c0675c-0699-4192-8241-607af7b622a4","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T03:48:35.6905352+06:00","level":"INFO","traceId":"31c0675c-0699-4192-8241-607af7b622a4","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T03:48:35.6996386+06:00","level":"INFO","traceId":"31c0675c-0699-4192-8241-607af7b622a4","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T03:48:35.7027199+06:00","level":"INFO","traceId":"31c0675c-0699-4192-8241-607af7b622a4","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T03:48:35.7027199+06:00","level":"INFO","traceId":"31c0675c-0699-4192-8241-607af7b622a4","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T04:07:26.1906437+06:00","level":"INFO","traceId":"4c512182-590b-4ba4-9fab-ae409efaade4","service":"api-gateway","message":"API Gateway business operation started"}
+{"@timestamp":"2025-07-29T04:07:26.1916429+06:00","level":"INFO","traceId":"4c512182-590b-4ba4-9fab-ae409efaade4","service":"api-gateway","message":"Routing request to user and product services"}
+{"@timestamp":"2025-07-29T04:07:26.1987102+06:00","level":"INFO","traceId":"4c512182-590b-4ba4-9fab-ae409efaade4","service":"api-gateway","message":"User service call completed successfully"}
+{"@timestamp":"2025-07-29T04:07:26.200715+06:00","level":"INFO","traceId":"4c512182-590b-4ba4-9fab-ae409efaade4","service":"api-gateway","message":"Product service call completed successfully"}
+{"@timestamp":"2025-07-29T04:07:26.200715+06:00","level":"INFO","traceId":"4c512182-590b-4ba4-9fab-ae409efaade4","service":"api-gateway","message":"API Gateway business operation completed"}
+{"@timestamp":"2025-07-29T04:16:39.1407033+06:00","level":"INFO","message":"Commencing graceful shutdown. Waiting for active requests to complete"}
+{"@timestamp":"2025-07-29T04:16:39.1493598+06:00","level":"INFO","message":"Graceful shutdown complete"}
