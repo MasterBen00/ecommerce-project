@@ -67,6 +67,19 @@ build_service "Product Service" "./product-service"
 # Build Log Receiver Service
 build_service "Log Receiver Service" "./log-receiver-service"
 
+# Build Order Service
+print_status "Building Order Service..."
+cd "./order-service"
+
+if [ -f "requirements.txt" ]; then
+    print_success "Order Service requirements.txt found!"
+else
+    print_error "Order Service requirements.txt not found"
+    exit 1
+fi
+
+cd - > /dev/null
+
 print_success "All services built successfully!"
 
 # Run docker-compose
@@ -77,12 +90,14 @@ if docker-compose up -d; then
     echo "  - API Gateway: http://localhost:8000"
     echo "  - User Service: http://localhost:8081"
     echo "  - Product Service: http://localhost:8082"
+    echo "  - Order Service: http://localhost:8084"
     echo "  - Log Receiver Service: http://localhost:8083"
     echo ""
     print_status "You can test the services with:"
     echo "  - API Gateway test: curl http://localhost:8000/test"
     echo "  - User Service test: curl http://localhost:8081/test"
     echo "  - Product Service test: curl http://localhost:8082/test"
+    echo "  - Order Service test: curl http://localhost:8084/test"
     echo ""
     print_status "To view logs: docker-compose logs -f"
     print_status "To stop services: docker-compose down"

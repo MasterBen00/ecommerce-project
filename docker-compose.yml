@@ -45,8 +45,26 @@ services:
       - SPRING_DATASOURCE_URL=jdbc:mysql://product-mysql:3306/product_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
       - SPRING_DATASOURCE_USERNAME=myuser
       - SPRING_DATASOURCE_PASSWORD=secret
+      - ORDER_SERVICE_URL=http://order-service:8084
     depends_on:
       - product-mysql
+      - order-service
+    networks:
+      - default
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "8084:8084"
+    volumes:
+      - ./logs:/app/logs
+    environment:
+      - ENVIRONMENT=production
+      - DOCKER_ENV=true
+      - USER_SERVICE_URL=http://user-service:8081
+      - PRODUCT_SERVICE_URL=http://product-service:8082
+    depends_on:
+      - user-service
     networks:
       - default
 
@@ -107,6 +125,20 @@ services:
     networks:
       - default
 
+  order-mysql:
+    image: mysql:latest
+    ports:
+      - "3309:3306"
+    environment:
+      - MYSQL_DATABASE=order_db
+      - MYSQL_USER=myuser
+      - MYSQL_PASSWORD=secret
+      - MYSQL_ROOT_PASSWORD=verysecret
+    volumes:
+      - order_mysql_data:/var/lib/mysql
+    networks:
+      - default
+
   # Logstash instances for each service
   logstash-api-gateway:
     image: docker.elastic.co/logstash/logstash:8.11.0
@@ -150,10 +182,25 @@ services:
     networks:
       - default
 
+  logstash-order-service:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    ports:
+      - "5047:5044"
+    volumes:
+      - ./logs:/logs
+      - ./order-service/logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
+    environment:
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
+    depends_on:
+      - log-receiver-service
+    networks:
+      - default
+
 volumes:
   user_mysql_data:
   product_mysql_data:
   log_mysql_data:
+  order_mysql_data:
 
 networks:
   default:

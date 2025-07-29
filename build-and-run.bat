@@ -48,6 +48,16 @@ if %ERRORLEVEL% neq 0 (
 )
 cd ..
 
+echo [INFO] Building Order Service...
+cd order-service
+if exist requirements.txt (
+    echo [SUCCESS] Order Service requirements.txt found!
+) else (
+    echo [ERROR] Order Service requirements.txt not found
+    exit /b 1
+)
+cd ..
+
 echo [SUCCESS] All services built successfully!
 
 REM Run docker-compose
@@ -63,12 +73,14 @@ echo [INFO] Services are running on:
 echo   - API Gateway: http://localhost:8000
 echo   - User Service: http://localhost:8081
 echo   - Product Service: http://localhost:8082
+echo   - Order Service: http://localhost:8084
 echo   - Log Receiver Service: http://localhost:8083
 echo.
 echo [INFO] You can test the services with:
 echo   - API Gateway test: curl http://localhost:8000/test
 echo   - User Service test: curl http://localhost:8081/test
 echo   - Product Service test: curl http://localhost:8082/test
+echo   - Order Service test: curl http://localhost:8084/test
 echo.
 echo [INFO] To view logs: docker-compose logs -f
 echo [INFO] To stop services: docker-compose down

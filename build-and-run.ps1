@@ -78,6 +78,27 @@ Build-Service "Product Service" ".\product-service"
 # Build Log Receiver Service
 Build-Service "Log Receiver Service" ".\log-receiver-service"
 
+# Build Order Service
+Write-Status "Building Order Service..."
+Push-Location ".\order-service"
+
+try {
+    # For Python service, we just need to ensure requirements are available
+    if (Test-Path "requirements.txt") {
+        Write-Success "Order Service requirements.txt found!"
+    } else {
+        Write-Error "Order Service requirements.txt not found"
+        exit 1
+    }
+}
+catch {
+    Write-Error "Failed to build Order Service : $_"
+    exit 1
+}
+finally {
+    Pop-Location
+}
+
 Write-Success "All services built successfully!"
 
 # Run docker-compose
@@ -90,12 +111,14 @@ try {
         Write-Host "  - API Gateway: http://localhost:8000" -ForegroundColor White
         Write-Host "  - User Service: http://localhost:8081" -ForegroundColor White
         Write-Host "  - Product Service: http://localhost:8082" -ForegroundColor White
+        Write-Host "  - Order Service: http://localhost:8084" -ForegroundColor White
         Write-Host "  - Log Receiver Service: http://localhost:8083" -ForegroundColor White
         Write-Host ""
         Write-Status "You can test the services with:"
         Write-Host "  - API Gateway test: curl http://localhost:8000/test" -ForegroundColor White
         Write-Host "  - User Service test: curl http://localhost:8081/test" -ForegroundColor White
         Write-Host "  - Product Service test: curl http://localhost:8082/test" -ForegroundColor White
+        Write-Host "  - Order Service test: curl http://localhost:8084/test" -ForegroundColor White
         Write-Host ""
         Write-Status "To view logs: docker-compose logs -f"
         Write-Status "To stop services: docker-compose down"

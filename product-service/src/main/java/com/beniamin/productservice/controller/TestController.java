@@ -2,8 +2,12 @@ package com.beniamin.productservice.controller;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.Map;
 
@@ -11,6 +15,12 @@ import java.util.Map;
 public class TestController {
 
     private static final Logger logger = LoggerFactory.getLogger(TestController.class);
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    @Value("${order.service.url:http://localhost:8084}")
+    private String orderServiceUrl;
 
     @GetMapping("/test")
     public Map<String, Object> test() {
@@ -32,6 +42,22 @@ public class TestController {
         logger.info("Product availability confirmed");
         logger.info("Price calculation applied");
         
+        // Call order service to get order information
+        Map<String, Object> orderData = null;
+        try {
+            logger.info("Fetching order information from order service");
+            String orderServiceEndpoint = orderServiceUrl + "/test";
+            logger.info("Calling order service at: {}", orderServiceEndpoint);
+            ResponseEntity<Map> orderResponse = restTemplate.getForEntity(
+                orderServiceEndpoint, 
+                Map.class
+            );
+            orderData = orderResponse.getBody();
+            logger.info("Order information retrieved successfully");
+        } catch (Exception e) {
+            logger.error("Error fetching order information: {}", e.getMessage());
+        }
+        
         logger.info("Product service business operation completed");
         
         return Map.of(
@@ -42,7 +68,8 @@ public class TestController {
             "price", price,
             "stockQuantity", stockQuantity,
             "category", category,
-            "status", "available"
+            "status", "available",
+            "orderData", orderData
         );
     }
 
