@@ -8,6 +8,8 @@ from contextvars import ContextVar
 import logging
 import logging.handlers
 from pythonjsonlogger import jsonlogger
+from datetime import datetime
+import json
 
 # Environment detection
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
@@ -28,6 +30,14 @@ if ENVIRONMENT == "production" or IS_DOCKER:
             structlog.processors.StackInfoRenderer(),
             structlog.processors.format_exc_info,
             structlog.processors.UnicodeDecoder(),
+            # Custom processor to add Python-specific fields
+            lambda logger, method_name, event_dict: {
+                **event_dict,
+                "service_name": "order-service",
+                "language": "python",
+                "framework": "fastapi",
+                "log_format": "snake_case"
+            },
             structlog.processors.JSONRenderer()
         ],
         context_class=dict,
@@ -86,6 +96,14 @@ else:
             structlog.processors.StackInfoRenderer(),
             structlog.processors.format_exc_info,
             structlog.processors.UnicodeDecoder(),
+            # Custom processor to add Python-specific fields
+            lambda logger, method_name, event_dict: {
+                **event_dict,
+                "service_name": "order-service",
+                "language": "python",
+                "framework": "fastapi",
+                "log_format": "snake_case"
+            },
             structlog.processors.JSONRenderer()
         ],
         context_class=dict,
@@ -131,22 +149,29 @@ async def trace_id_middleware(request: Request, call_next):
     return response
 
 def get_logger():
-    """Get logger with trace ID context"""
+    """Get logger with trace ID context and Python-specific fields"""
     trace_id = trace_id_var.get()
-    return logger.bind(trace_id=trace_id, service="order-service")
+    return logger.bind(
+        trace_id=trace_id, 
+        service_name="order-service",
+        language="python",
+        framework="fastapi",
+        log_format="snake_case"
+    )
 
 @app.get("/health")
 async def health_check():
     """Health check endpoint"""
     log = get_logger()
-    log.info("Health check requested")
+    log.info("health_check_requested", trace_id=trace_id_var.get())
     return {"status": "healthy", "service": "order-service"}
 
 @app.get("/test")
 async def test():
     """Test endpoint that calls user service and returns order data"""
     log = get_logger()
-    log.info("Order service test operation started")
+    trace_id = trace_id_var.get()
+    log.info("order_service_test_operation_started", trace_id=trace_id)
     
     # Business logic - order processing
     order_id = "order-789"
@@ -154,30 +179,36 @@ async def test():
     total_amount = 299.99
     order_status = "processing"
     
-    log.info("Order processing initiated", 
+    log.info("order_processing_initiated", 
+             trace_id=trace_id,
              order_id=order_id, 
              customer_id=customer_id, 
-             total_amount=total_amount)
+             total_amount=total_amount,
+             order_status=order_status)
     
     # Simulate order business logic
-    log.info("Order validation completed")
-    log.info("Payment processing initiated")
-    log.info("Inventory check completed")
+    log.info("order_validation_completed", trace_id=trace_id, order_id=order_id)
+    log.info("payment_processing_initiated", trace_id=trace_id, order_id=order_id, amount=total_amount)
+    log.info("inventory_check_completed", trace_id=trace_id, order_id=order_id)
     
     # Call user service to get customer information
     user_data = None
     try:
-        log.info("Fetching customer information from user service")
+        log.info("fetching_customer_information", trace_id=trace_id, customer_id=customer_id)
         async with httpx.AsyncClient() as client:
-            headers = {"X-Trace-Id": trace_id_var.get()}
+            headers = {"X-Trace-Id": trace_id}
             response = await client.get(f"{USER_SERVICE_URL}/userdata", headers=headers)
             response.raise_for_status()
             user_data = response.json()
-            log.info("Customer information retrieved successfully")
+            log.info("customer_information_retrieved_successfully", trace_id=trace_id, customer_id=customer_id)
     except Exception as e:
-        log.error("Error fetching customer information", error=str(e))
+        log.error("error_fetching_customer_information", 
+                 trace_id=trace_id,
+                 customer_id=customer_id, 
+                 error_message=str(e),
+                 error_type=type(e).__name__)
     
-    log.info("Order service test operation completed")
+    log.info("order_service_test_operation_completed", trace_id=trace_id, order_id=order_id)
     
     return {
         "service": "order-service",
@@ -193,7 +224,8 @@ async def test():
 async def get_order(order_id: str):
     """Get order by ID"""
     log = get_logger()
-    log.info("Fetching order", order_id=order_id)
+    trace_id = trace_id_var.get()
+    log.info("fetching_order_by_id", trace_id=trace_id, order_id=order_id)
     
     # Simulate order retrieval
     order_data = {
@@ -207,13 +239,58 @@ async def get_order(order_id: str):
         "status": "completed"
     }
     
-    log.info("Order retrieved successfully", order_id=order_id)
-    log.info("Order retrieved successfully", order_id=order_id)
-    log.info("Order retrieved successfully", order_id=order_id)
-    log.info("Order retrieved successfully", order_id=order_id)
-    log.info("Order retrieved successfully", order_id=order_id)
-    log.info("Order retrieved successfully", order_id=order_id)
+    log.info("order_retrieved_successfully", 
+             trace_id=trace_id,
+             order_id=order_id, 
+             customer_id=order_data["customer_id"],
+             total_amount=order_data["total_amount"],
+             item_count=len(order_data["items"]))
+    
+    # Generate multiple log entries for testing
+    for i in range(5):
+        log.info("order_processing_step", 
+                 trace_id=trace_id,
+                 order_id=order_id, 
+                 step_number=i+1, 
+                 step_name=f"processing_step_{i+1}")
+    
     return order_data
+
+@app.post("/orders")
+async def create_order(request: Request):
+    """Create a new order"""
+    log = get_logger()
+    trace_id = trace_id_var.get()
+    log.info("order_creation_requested", trace_id=trace_id)
+    
+    try:
+        order_data = await request.json()
+        order_id = str(uuid.uuid4())
+        
+        log.info("order_creation_initiated", 
+                 trace_id=trace_id,
+                 order_id=order_id,
+                 customer_id=order_data.get("customer_id"),
+                 item_count=len(order_data.get("items", [])))
+        
+        # Simulate order creation process
+        log.info("order_validation_started", trace_id=trace_id, order_id=order_id)
+        log.info("payment_authorization_requested", trace_id=trace_id, order_id=order_id)
+        log.info("inventory_reservation_started", trace_id=trace_id, order_id=order_id)
+        log.info("order_creation_completed", trace_id=trace_id, order_id=order_id)
+        
+        return {
+            "order_id": order_id,
+            "status": "created",
+            "message": "Order created successfully"
+        }
+        
+    except Exception as e:
+        log.error("order_creation_failed", 
+                 trace_id=trace_id,
+                 error_message=str(e),
+                 error_type=type(e).__name__)
+        raise HTTPException(status_code=400, detail="Failed to create order")
 
 if __name__ == "__main__":
     import uvicorn

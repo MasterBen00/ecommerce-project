@@ -1,0 +1,116 @@
+version: '3.8'
+
+services:
+  # API Gateway Service Logstash
+  api-gateway-logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    ports:
+      - "5044:5044"
+    volumes:
+      - ./api-gateway/logs:/logs
+      - ./api-gateway/logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
+    environment:
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
+    networks:
+      - default
+
+  # Log Receiver Service MySQL
+  log-receiver-mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: log_db
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3308:3306"
+    volumes:
+      - log_mysql_data:/var/lib/mysql
+
+  # Order Service MySQL
+  order-mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: order_db
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: verysecret
+    ports:
+      - "3309:3306"
+    volumes:
+      - order_mysql_data:/var/lib/mysql
+
+  # Order Service Logstash
+  order-logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    ports:
+      - "5047:5044"
+    volumes:
+      - ./order-service/logs:/logs
+      - ./order-service/logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
+    environment:
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
+    networks:
+      - default
+
+  # Product Service MySQL
+  product-mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: product_db
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: verysecret
+    ports:
+      - "3307:3306"
+    volumes:
+      - product_mysql_data:/var/lib/mysql
+
+  # Product Service Logstash
+  product-logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    ports:
+      - "5046:5044"
+    volumes:
+      - ./product-service/logs:/logs
+      - ./product-service/logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
+    environment:
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
+    networks:
+      - default
+
+  # User Service MySQL
+  user-mysql:
+    image: mysql:latest
+    environment:
+      MYSQL_DATABASE: user_db
+      MYSQL_USER: myuser
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: verysecret
+    ports:
+      - "3306:3306"
+    volumes:
+      - user_mysql_data:/var/lib/mysql
+
+  # User Service Logstash
+  user-logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    ports:
+      - "5045:5044"
+    volumes:
+      - ./user-service/logs:/logs
+      - ./user-service/logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
+    environment:
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
+    networks:
+      - default
+
+volumes:
+  log_mysql_data:
+  order_mysql_data:
+  product_mysql_data:
+  user_mysql_data:
+
+networks:
+  default:
+    driver: bridge
