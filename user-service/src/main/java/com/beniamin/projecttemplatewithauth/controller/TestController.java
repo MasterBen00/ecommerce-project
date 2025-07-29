@@ -4,6 +4,7 @@ import jakarta.annotation.security.PermitAll;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,6 +19,9 @@ public class TestController {
 
     @Autowired
     private RestTemplate restTemplate;
+
+    @Value("${product.service.url:http://product-service:8082}")
+    private String productServiceUrl;
 
     @PermitAll
     @GetMapping("/test")
@@ -40,8 +44,10 @@ public class TestController {
         logger.info("Fetching user's recommended products from product service");
         Map<String, Object> productData = null;
         try {
+            String productServiceEndpoint = productServiceUrl + "/test";
+            logger.info("Calling product service at: {}", productServiceEndpoint);
             ResponseEntity<Map> productResponse = restTemplate.getForEntity(
-                "http://localhost:8082/test", 
+                productServiceEndpoint, 
                 Map.class
             );
             productData = productResponse.getBody();

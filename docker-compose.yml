@@ -9,9 +9,13 @@ services:
       - ./logs:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=docker
+      - USER_SERVICE_URL=http://user-service:8081
+      - PRODUCT_SERVICE_URL=http://product-service:8082
     depends_on:
       - user-service
       - product-service
+    networks:
+      - default
 
   user-service:
     build: ./user-service
@@ -21,11 +25,14 @@ services:
       - ./logs:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=docker
-      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/mydatabase?useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_URL=jdbc:mysql://user-mysql:3306/user_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
       - SPRING_DATASOURCE_USERNAME=myuser
       - SPRING_DATASOURCE_PASSWORD=secret
+      - PRODUCT_SERVICE_URL=http://product-service:8082
     depends_on:
-      - mysql
+      - user-mysql
+    networks:
+      - default
 
   product-service:
     build: ./product-service
@@ -35,11 +42,13 @@ services:
       - ./logs:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=docker
-      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/mydatabase?useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_URL=jdbc:mysql://product-mysql:3306/product_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
       - SPRING_DATASOURCE_USERNAME=myuser
       - SPRING_DATASOURCE_PASSWORD=secret
     depends_on:
-      - mysql
+      - product-mysql
+    networks:
+      - default
 
   log-receiver-service:
     build: ./log-receiver-service
@@ -47,8 +56,58 @@ services:
       - "8083:8083"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
+      - SPRING_DATASOURCE_URL=jdbc:mysql://log-mysql:3306/log_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=myuser
+      - SPRING_DATASOURCE_PASSWORD=secret
+    depends_on:
+      - log-mysql
+    networks:
+      - default
 
-  # Logstash instances for each server (real-world scenario)
+  # MySQL instances for each service
+  user-mysql:
+    image: mysql:latest
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_DATABASE=user_db
+      - MYSQL_USER=myuser
+      - MYSQL_PASSWORD=secret
+      - MYSQL_ROOT_PASSWORD=verysecret
+    volumes:
+      - user_mysql_data:/var/lib/mysql
+    networks:
+      - default
+
+  product-mysql:
+    image: mysql:latest
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_DATABASE=product_db
+      - MYSQL_USER=myuser
+      - MYSQL_PASSWORD=secret
+      - MYSQL_ROOT_PASSWORD=verysecret
+    volumes:
+      - product_mysql_data:/var/lib/mysql
+    networks:
+      - default
+
+  log-mysql:
+    image: mysql:latest
+    ports:
+      - "3308:3306"
+    environment:
+      - MYSQL_DATABASE=log_db
+      - MYSQL_USER=myuser
+      - MYSQL_PASSWORD=secret
+      - MYSQL_ROOT_PASSWORD=rootpassword
+    volumes:
+      - log_mysql_data:/var/lib/mysql
+    networks:
+      - default
+
+  # Logstash instances for each service
   logstash-api-gateway:
     image: docker.elastic.co/logstash/logstash:8.11.0
     ports:
@@ -60,6 +119,8 @@ services:
       - LS_JAVA_OPTS=-Xmx256m -Xms256m
     depends_on:
       - log-receiver-service
+    networks:
+      - default
 
   logstash-user-service:
     image: docker.elastic.co/logstash/logstash:8.11.0
@@ -72,6 +133,8 @@ services:
       - LS_JAVA_OPTS=-Xmx256m -Xms256m
     depends_on:
       - log-receiver-service
+    networks:
+      - default
 
   logstash-product-service:
     image: docker.elastic.co/logstash/logstash:8.11.0
@@ -84,18 +147,14 @@ services:
       - LS_JAVA_OPTS=-Xmx256m -Xms256m
     depends_on:
       - log-receiver-service
-
-  mysql:
-    image: mysql:8.0
-    ports:
-      - "3306:3306"
-    environment:
-      - MYSQL_ROOT_PASSWORD=rootpassword
-      - MYSQL_DATABASE=mydatabase
-      - MYSQL_USER=myuser
-      - MYSQL_PASSWORD=secret
-    volumes:
-      - mysql_data:/var/lib/mysql
+    networks:
+      - default
 
 volumes:
-  mysql_data: 
+  user_mysql_data:
+  product_mysql_data:
+  log_mysql_data:
+
+networks:
+  default:
+    driver: bridge

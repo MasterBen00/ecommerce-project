@@ -3,6 +3,7 @@ package com.beniamin.apigateway.controller;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,6 +19,12 @@ public class TestController {
     @Autowired
     private RestTemplate restTemplate;
 
+    @Value("${user.service.url:http://localhost:8081}")
+    private String userServiceUrl;
+
+    @Value("${product.service.url:http://localhost:8082}")
+    private String productServiceUrl;
+
     @GetMapping("/test")
     public Map<String, Object> test() {
         logger.info("API Gateway business operation started");
@@ -30,8 +37,10 @@ public class TestController {
 
         // Call user-service (trace ID automatically propagated)
         try {
+            String userServiceEndpoint = userServiceUrl + "/test";
+            logger.info("Calling user service at: {}", userServiceEndpoint);
             ResponseEntity<Map> userResponse = restTemplate.getForEntity(
-                "http://localhost:8081/test", 
+                userServiceEndpoint, 
                 Map.class
             );
             userData = userResponse.getBody();
@@ -42,8 +51,10 @@ public class TestController {
 
         // Call product-service (trace ID automatically propagated)
         try {
+            String productServiceEndpoint = productServiceUrl + "/test";
+            logger.info("Calling product service at: {}", productServiceEndpoint);
             ResponseEntity<Map> productResponse = restTemplate.getForEntity(
-                "http://localhost:8082/test", 
+                productServiceEndpoint, 
                 Map.class
             );
             productData = productResponse.getBody();
