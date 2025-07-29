@@ -13,9 +13,12 @@ from pythonjsonlogger import jsonlogger
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 IS_DOCKER = os.getenv("DOCKER_ENV", "false").lower() == "true"
 
+# Create logs directory if it doesn't exist
+os.makedirs("logs", exist_ok=True)
+
 # Configure structured logging based on environment
 if ENVIRONMENT == "production" or IS_DOCKER:
-    # Production/Docker: JSON logs to stdout only
+    # Production/Docker: JSON logs to both stdout and file for logstash
     structlog.configure(
         processors=[
             structlog.stdlib.filter_by_level,
@@ -32,11 +35,24 @@ if ENVIRONMENT == "production" or IS_DOCKER:
         wrapper_class=structlog.stdlib.BoundLogger,
         cache_logger_on_first_use=True,
     )
+    
+    # Add file handler for logstash even in production
+    file_handler = logging.handlers.RotatingFileHandler(
+        "logs/order-service.log",
+        maxBytes=10*1024*1024,  # 10MB
+        backupCount=5
+    )
+    file_handler.setFormatter(logging.Formatter(
+        '%(message)s'  # Just the JSON message for logstash
+    ))
+    
+    # Configure root logger to write to both stdout and file
+    root_logger = logging.getLogger()
+    root_logger.setLevel(logging.INFO)
+    root_logger.addHandler(file_handler)
+    
 else:
     # Development: Console + File logging
-    # Create logs directory if it doesn't exist
-    os.makedirs("logs", exist_ok=True)
-    
     # Configure standard logging for file output
     file_handler = logging.handlers.RotatingFileHandler(
         "logs/order-service.log",
@@ -191,6 +207,11 @@ async def get_order(order_id: str):
         "status": "completed"
     }
     
+    log.info("Order retrieved successfully", order_id=order_id)
+    log.info("Order retrieved successfully", order_id=order_id)
+    log.info("Order retrieved successfully", order_id=order_id)
+    log.info("Order retrieved successfully", order_id=order_id)
+    log.info("Order retrieved successfully", order_id=order_id)
     log.info("Order retrieved successfully", order_id=order_id)
     return order_data
 
