@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/logs")
+@RequestMapping("/api/logs")
 @RequiredArgsConstructor
 @Slf4j
 public class LogController {
@@ -41,105 +41,105 @@ public class LogController {
     }
 
     @PostMapping("/ingest/batch")
-    public ResponseEntity<String> ingestLogBatch(@RequestBody Map<String, Object> batchRequest) {
-        log.info("Received batch request with keys: {}", batchRequest.keySet());
-        
-        try {
-            List<LogEntry> logEntries = new ArrayList<>();
-            int failedLogs = 0;
-            
-            // Always expect 'batch_logs' key
-            if (!batchRequest.containsKey("batch_logs")) {
-                return ResponseEntity.badRequest().body("Missing required 'batch_logs' key in request");
-            }
-            
-            Object batchLogsObj = batchRequest.get("batch_logs");
-            log.info("batch_logs type: {}, value: {}", batchLogsObj.getClass().getSimpleName(), batchLogsObj);
-            
-            if (batchLogsObj instanceof String) {
-                // Parse the JSON string format from Logstash
-                String batchLogsStr = (String) batchLogsObj;
-                log.info("Parsing batch_logs string: {}", batchLogsStr);
-                
-                // Split by "},{traceId=" to separate individual log entries
-                String[] logEntriesStr = batchLogsStr.split("\\},\\{traceId=");
-                
-                for (int i = 0; i < logEntriesStr.length; i++) {
-                    try {
-                        String logEntryStr = logEntriesStr[i];
-                        
-                        // Clean up the string format
-                        if (i == 0) {
-                            // First entry: remove leading "{"
-                            logEntryStr = logEntryStr.substring(1);
-                        } else {
-                            // Add back the traceId that was removed by split
-                            logEntryStr = "traceId=" + logEntryStr;
-                        }
-                        
-                        if (i == logEntriesStr.length - 1) {
-                            // Last entry: remove trailing "}"
-                            if (logEntryStr.endsWith("}")) {
-                                logEntryStr = logEntryStr.substring(0, logEntryStr.length() - 1);
-                            }
-                        }
-                        
-                        // Parse individual log entry
-                        LogEntry logEntry = parseLogEntryFromString(logEntryStr);
-                        if (logEntry != null) {
-                            logEntries.add(logEntry);
-                        } else {
-                            failedLogs++;
-                        }
-                    } catch (Exception e) {
-                        log.warn("Failed to parse log entry string: {}", e.getMessage());
-                        failedLogs++;
-                    }
-                }
-            } else if (batchLogsObj instanceof List) {
-                // Direct array format
-                List<Map<String, Object>> logsList = (List<Map<String, Object>>) batchLogsObj;
-                for (Map<String, Object> logMap : logsList) {
-                    try {
-                        LogEntry logEntry = parseLogEntryFromMap(logMap);
-                        if (logEntry != null) {
-                            logEntries.add(logEntry);
-                        } else {
-                            failedLogs++;
-                        }
-                    } catch (Exception e) {
-                        log.warn("Failed to parse log entry: {}", e.getMessage());
-                        failedLogs++;
-                    }
-                }
-            } else {
-                return ResponseEntity.badRequest().body("'batch_logs' must be either a JSON string or an array");
-            }
-            
-            log.info("Parsed {} log entries from batch, {} failed", logEntries.size(), failedLogs);
-            
-            // Set timestamp if not provided for each log entry
-            logEntries.forEach(logEntry -> {
-                if (logEntry.getTimestamp() == null) {
-                    logEntry.setTimestamp(LocalDateTime.now());
-                }
-            });
-            
-            if (!logEntries.isEmpty()) {
-                logService.saveLogBatch(logEntries);
-                String responseMessage = String.format("Batch of %d logs ingested successfully", logEntries.size());
-                if (failedLogs > 0) {
-                    responseMessage += String.format(", %d logs failed to parse", failedLogs);
-                }
-                return ResponseEntity.ok(responseMessage);
-            } else {
-                return ResponseEntity.badRequest().body("No valid logs found in batch");
-            }
-            
-        } catch (Exception e) {
-            log.error("Error processing batch request: {}", e.getMessage(), e);
-            return ResponseEntity.badRequest().body("Error processing batch: " + e.getMessage());
-        }
+    public void ingestLogBatch(@RequestBody Map<String, Object> batchRequest) {
+        log.info("Received batch request with keys: {}, values: {}", batchRequest.keySet(), batchRequest.values());
+//
+//        try {
+//            List<LogEntry> logEntries = new ArrayList<>();
+//            int failedLogs = 0;
+//
+//            // Always expect 'batch_logs' key
+//            if (!batchRequest.containsKey("batch_logs")) {
+//                return ResponseEntity.badRequest().body("Missing required 'batch_logs' key in request");
+//            }
+//
+//            Object batchLogsObj = batchRequest.get("batch_logs");
+//            log.info("batch_logs type: {}, value: {}", batchLogsObj.getClass().getSimpleName(), batchLogsObj);
+//
+//            if (batchLogsObj instanceof String) {
+//                // Parse the JSON string format from Logstash
+//                String batchLogsStr = (String) batchLogsObj;
+//                log.info("Parsing batch_logs string: {}", batchLogsStr);
+//
+//                // Split by "},{traceId=" to separate individual log entries
+//                String[] logEntriesStr = batchLogsStr.split("\\},\\{traceId=");
+//
+//                for (int i = 0; i < logEntriesStr.length; i++) {
+//                    try {
+//                        String logEntryStr = logEntriesStr[i];
+//
+//                        // Clean up the string format
+//                        if (i == 0) {
+//                            // First entry: remove leading "{"
+//                            logEntryStr = logEntryStr.substring(1);
+//                        } else {
+//                            // Add back the traceId that was removed by split
+//                            logEntryStr = "traceId=" + logEntryStr;
+//                        }
+//
+//                        if (i == logEntriesStr.length - 1) {
+//                            // Last entry: remove trailing "}"
+//                            if (logEntryStr.endsWith("}")) {
+//                                logEntryStr = logEntryStr.substring(0, logEntryStr.length() - 1);
+//                            }
+//                        }
+//
+//                        // Parse individual log entry
+//                        LogEntry logEntry = parseLogEntryFromString(logEntryStr);
+//                        if (logEntry != null) {
+//                            logEntries.add(logEntry);
+//                        } else {
+//                            failedLogs++;
+//                        }
+//                    } catch (Exception e) {
+//                        log.warn("Failed to parse log entry string: {}", e.getMessage());
+//                        failedLogs++;
+//                    }
+//                }
+//            } else if (batchLogsObj instanceof List) {
+//                // Direct array format
+//                List<Map<String, Object>> logsList = (List<Map<String, Object>>) batchLogsObj;
+//                for (Map<String, Object> logMap : logsList) {
+//                    try {
+//                        LogEntry logEntry = parseLogEntryFromMap(logMap);
+//                        if (logEntry != null) {
+//                            logEntries.add(logEntry);
+//                        } else {
+//                            failedLogs++;
+//                        }
+//                    } catch (Exception e) {
+//                        log.warn("Failed to parse log entry: {}", e.getMessage());
+//                        failedLogs++;
+//                    }
+//                }
+//            } else {
+//                return ResponseEntity.badRequest().body("'batch_logs' must be either a JSON string or an array");
+//            }
+//
+//            log.info("Parsed {} log entries from batch, {} failed", logEntries.size(), failedLogs);
+//
+//            // Set timestamp if not provided for each log entry
+//            logEntries.forEach(logEntry -> {
+//                if (logEntry.getTimestamp() == null) {
+//                    logEntry.setTimestamp(LocalDateTime.now());
+//                }
+//            });
+//
+//            if (!logEntries.isEmpty()) {
+//                logService.saveLogBatch(logEntries);
+//                String responseMessage = String.format("Batch of %d logs ingested successfully", logEntries.size());
+//                if (failedLogs > 0) {
+//                    responseMessage += String.format(", %d logs failed to parse", failedLogs);
+//                }
+//                return ResponseEntity.ok(responseMessage);
+//            } else {
+//                return ResponseEntity.badRequest().body("No valid logs found in batch");
+//            }
+//
+//        } catch (Exception e) {
+//            log.error("Error processing batch request: {}", e.getMessage(), e);
+//            return ResponseEntity.badRequest().body("Error processing batch: " + e.getMessage());
+//        }
     }
 
     @GetMapping("/trace/{traceId}")
