@@ -5,13 +5,11 @@ REM E-commerce Microservices Test Script for Windows
 REM This script tests the complete checkout flow
 
 REM Service URLs
-set USER_SERVICE_URL=http://localhost:8081
 set API_GATEWAY_URL=http://localhost:8000
 
 REM Test data
-set USERNAME=testuser
-set EMAIL=test@example.com
-set PASSWORD=password123
+set USERNAME=admin
+set PASSWORD=adminpassword
 set PRODUCT_ID=1
 set QUANTITY=2
 
@@ -83,12 +81,6 @@ REM Check if services are running
 echo Step 0: Checking Services
 echo.
 
-call :check_service "%USER_SERVICE_URL%" "User Service"
-if %errorlevel% neq 0 (
-    echo Please start the User Service first
-    exit /b 1
-)
-
 call :check_service "%API_GATEWAY_URL%" "API Gateway"
 if %errorlevel% neq 0 (
     echo Please start the API Gateway first
@@ -97,41 +89,39 @@ if %errorlevel% neq 0 (
 
 echo.
 
-REM Step 1: Register User
-echo Step 1: Registering User
-set register_data={"username":"%USERNAME%","email":"%EMAIL%","password":"%PASSWORD%"}
-call :make_request "POST" "%USER_SERVICE_URL%/api/auth/register" "%register_data%" "Registering user: %USERNAME%"
-
-REM Step 2: Login and Get JWT Token
-echo Step 2: Login and Get JWT Token
+REM Step 1: Login and Get JWT Token
+echo Step 1: Login and Get JWT Token
 set login_data={"usernameOrEmail":"%USERNAME%","password":"%PASSWORD%"}
-call :make_request "POST" "%USER_SERVICE_URL%/api/auth/login" "%login_data%" "Logging in user: %USERNAME%"
+call :make_request "POST" "%API_GATEWAY_URL%/login" "%login_data%" "Logging in user: %USERNAME%"
 
-REM Extract JWT token from response (simplified for Windows)
-REM In a real scenario, you might want to use PowerShell or a more sophisticated approach
+REM Extract JWT token from response (string response)
+REM Remove quotes and newlines from the response
+set JWT_TOKEN=%response_body:"=%
+set JWT_TOKEN=%JWT_TOKEN: =%
+
+if "%JWT_TOKEN%"=="" (
+    echo Failed to extract JWT token from login response
+    exit /b 1
+)
+
 echo ✓ JWT Token extracted successfully
 echo.
 
-REM For this demo, we'll use a placeholder token
-REM In production, you would parse the JSON response to extract the actual token
-set JWT_TOKEN=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.placeholder.token
-
-REM Step 3: Browse Products
-echo Step 3: Browsing Products
+REM Step 2: Browse Products
+echo Step 2: Browsing Products
 call :make_request "GET" "%API_GATEWAY_URL%/api/ecommerce/products" "" "Getting list of products" "Authorization: Bearer %JWT_TOKEN%"
 
-REM Step 4: Get Specific Product Details
-echo Step 4: Getting Product Details
+REM Step 3: Get Specific Product Details
+echo Step 3: Getting Product Details
 call :make_request "GET" "%API_GATEWAY_URL%/api/ecommerce/products/%PRODUCT_ID%" "" "Getting details for product ID: %PRODUCT_ID%" "Authorization: Bearer %JWT_TOKEN%"
 
-REM Step 5: Complete Checkout
-echo Step 5: Complete Checkout
+REM Step 4: Complete Checkout
+echo Step 4: Complete Checkout
 set checkout_data={"product_id":%PRODUCT_ID%,"quantity":%QUANTITY%}
 call :make_request "POST" "%API_GATEWAY_URL%/api/ecommerce/checkout" "%checkout_data%" "Completing checkout for product %PRODUCT_ID%, quantity %QUANTITY%" "Authorization: Bearer %JWT_TOKEN%"
 
-REM Step 6: Test Summary
-echo Step 6: Test Summary
-echo ✓ User registration completed
+REM Step 5: Test Summary
+echo Step 5: Test Summary
 echo ✓ User login successful
 echo ✓ Products browsed successfully
 echo ✓ Product details retrieved

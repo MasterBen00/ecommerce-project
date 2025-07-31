@@ -11,13 +11,11 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Service URLs
-USER_SERVICE_URL="http://localhost:8081"
 API_GATEWAY_URL="http://localhost:8000"
 
 # Test data
-USERNAME="testuser"
-EMAIL="test@example.com"
-PASSWORD="password123"
+USERNAME="admin"
+PASSWORD="adminpassword"
 PRODUCT_ID=1
 QUANTITY=2
 
@@ -47,17 +45,30 @@ make_request() {
     local url=$2
     local data=$3
     local description=$4
+    local auth_header=$5
     
     echo -e "${YELLOW}$description${NC}"
     echo -e "${BLUE}URL: $method $url${NC}"
     
     if [ -n "$data" ]; then
         echo -e "${BLUE}Data: $data${NC}"
-        response=$(curl -s -w "\n%{http_code}" -X "$method" "$url" \
-            -H "Content-Type: application/json" \
-            -d "$data")
+        if [ -n "$auth_header" ]; then
+            response=$(curl -s -w "\n%{http_code}" -X "$method" "$url" \
+                -H "Content-Type: application/json" \
+                -H "$auth_header" \
+                -d "$data")
+        else
+            response=$(curl -s -w "\n%{http_code}" -X "$method" "$url" \
+                -H "Content-Type: application/json" \
+                -d "$data")
+        fi
     else
-        response=$(curl -s -w "\n%{http_code}" -X "$method" "$url")
+        if [ -n "$auth_header" ]; then
+            response=$(curl -s -w "\n%{http_code}" -X "$method" "$url" \
+                -H "$auth_header")
+        else
+            response=$(curl -s -w "\n%{http_code}" -X "$method" "$url")
+        fi
     fi
     
     # Extract status code (last line)
@@ -77,11 +88,6 @@ make_request() {
 echo -e "${BLUE}Step 0: Checking Services${NC}"
 echo ""
 
-check_service "$USER_SERVICE_URL" "User Service" || {
-    echo -e "${RED}Please start the User Service first${NC}"
-    exit 1
-}
-
 check_service "$API_GATEWAY_URL" "API Gateway" || {
     echo -e "${RED}Please start the API Gateway first${NC}"
     exit 1
@@ -89,18 +95,13 @@ check_service "$API_GATEWAY_URL" "API Gateway" || {
 
 echo ""
 
-# Step 1: Register User
-echo -e "${BLUE}Step 1: Registering User${NC}"
-register_data="{\"username\":\"$USERNAME\",\"email\":\"$EMAIL\",\"password\":\"$PASSWORD\"}"
-make_request "POST" "$USER_SERVICE_URL/api/auth/register" "$register_data" "Registering user: $USERNAME"
-
-# Step 2: Login and Get JWT Token
-echo -e "${BLUE}Step 2: Login and Get JWT Token${NC}"
+# Step 1: Login and Get JWT Token
+echo -e "${BLUE}Step 1: Login and Get JWT Token${NC}"
 login_data="{\"usernameOrEmail\":\"$USERNAME\",\"password\":\"$PASSWORD\"}"
-make_request "POST" "$USER_SERVICE_URL/api/auth/login" "$login_data" "Logging in user: $USERNAME"
+make_request "POST" "$API_GATEWAY_URL/login" "$login_data" "Logging in user: $USERNAME"
 
-# Extract JWT token from response
-JWT_TOKEN=$(echo "$response_body" | python3 -c "import sys, json; print(json.load(sys.stdin)['accessToken'])" 2>/dev/null)
+# Extract JWT token from response (string response)
+JWT_TOKEN=$(echo "$response_body" | tr -d '"' | tr -d '\n')
 
 if [ -z "$JWT_TOKEN" ]; then
     echo -e "${RED}Failed to extract JWT token from login response${NC}"
@@ -110,25 +111,21 @@ fi
 echo -e "${GREEN}✓ JWT Token extracted successfully${NC}"
 echo ""
 
-# Step 3: Browse Products
-echo -e "${BLUE}Step 3: Browsing Products${NC}"
-make_request "GET" "$API_GATEWAY_URL/api/ecommerce/products" "" "Getting list of products" \
-    -H "Authorization: Bearer $JWT_TOKEN"
+# Step 2: Browse Products
+echo -e "${BLUE}Step 2: Browsing Products${NC}"
+make_request "GET" "$API_GATEWAY_URL/api/ecommerce/products" "" "Getting list of products" "Authorization: Bearer $JWT_TOKEN"
 
-# Step 4: Get Specific Product Details
-echo -e "${BLUE}Step 4: Getting Product Details${NC}"
-make_request "GET" "$API_GATEWAY_URL/api/ecommerce/products/$PRODUCT_ID" "" "Getting details for product ID: $PRODUCT_ID" \
-    -H "Authorization: Bearer $JWT_TOKEN"
+# Step 3: Get Specific Product Details
+echo -e "${BLUE}Step 3: Getting Product Details${NC}"
+make_request "GET" "$API_GATEWAY_URL/api/ecommerce/products/$PRODUCT_ID" "" "Getting details for product ID: $PRODUCT_ID" "Authorization: Bearer $JWT_TOKEN"
 
-# Step 5: Complete Checkout
-echo -e "${BLUE}Step 5: Complete Checkout${NC}"
+# Step 4: Complete Checkout
+echo -e "${BLUE}Step 4: Complete Checkout${NC}"
 checkout_data="{\"product_id\":$PRODUCT_ID,\"quantity\":$QUANTITY}"
-make_request "POST" "$API_GATEWAY_URL/api/ecommerce/checkout" "$checkout_data" "Completing checkout for product $PRODUCT_ID, quantity $QUANTITY" \
-    -H "Authorization: Bearer $JWT_TOKEN"
+make_request "POST" "$API_GATEWAY_URL/api/ecommerce/checkout" "$checkout_data" "Completing checkout for product $PRODUCT_ID, quantity $QUANTITY" "Authorization: Bearer $JWT_TOKEN"
 
-# Step 6: Verify Order Status
-echo -e "${BLUE}Step 6: Test Summary${NC}"
-echo -e "${GREEN}✓ User registration completed${NC}"
+# Step 5: Test Summary
+echo -e "${BLUE}Step 5: Test Summary${NC}"
 echo -e "${GREEN}✓ User login successful${NC}"
 echo -e "${GREEN}✓ Products browsed successfully${NC}"
 echo -e "${GREEN}✓ Product details retrieved${NC}"
