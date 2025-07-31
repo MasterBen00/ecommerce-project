@@ -72,4 +72,18 @@ public class TestController {
             "productData", productData
         );
     }
+
+    @GetMapping("/mask")
+    public ResponseEntity<String> generateSampleLogs() {
+        for (int i = 1; i <= 7; i++) {
+            String username = "user" + i;
+            String email = "user" + i + "@example.com";
+            String phone = "0171122334" + i;
+
+            String message = String.format("Log %d - username=%s, email=%s, phone=%s", i, username, email, phone);
+            logger.info(message);
+        }
+
+        return ResponseEntity.ok("7 test logs generated");
+    }
 } 

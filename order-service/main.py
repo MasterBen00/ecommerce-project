@@ -256,6 +256,22 @@ async def get_order(order_id: str):
     
     return order_data
 
+@app.get("/mask")
+async def mask_sensitive_data():
+    """Endpoint to demonstrate masking sensitive data"""
+    log = get_logger()
+    trace_id = trace_id_var.get()
+
+    for i in range(7):
+        username = f"user_{i+1}"
+        phone = f"+1234567890{i}"
+        email = f"user{i+1}@example.com"
+        log.info(
+            f"sensitive_data_log: username={username}, phone={phone}, email={email}",
+            trace_id=trace_id
+        )
+    return {"message": "Sensitive data logs generated"}
+
 @app.post("/orders")
 async def create_order(request: Request):
     """Create a new order"""
