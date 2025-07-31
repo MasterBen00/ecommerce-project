@@ -4,8 +4,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
@@ -85,5 +88,27 @@ public class TestController {
         }
 
         return ResponseEntity.ok("7 test logs generated");
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> loginUser(@RequestBody Map<String, String> user) {
+        String username = user.get("usernameOrEmail");
+        String password = user.get("password");
+
+        String userServiceEndpoint = userServiceUrl + "/api/auth/login";
+
+        logger.info("Authenticating user: {}", username);
+        logger.info("Calling user service at: {}", userServiceEndpoint);
+
+        ResponseEntity<Map> userResponse = restTemplate.postForEntity(
+                userServiceEndpoint,
+                user,
+                Map.class
+        );
+
+        String accessToken = (String) userResponse.getBody().get("accessToken");
+
+
+        return ResponseEntity.ok(accessToken);
     }
 } 
