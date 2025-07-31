@@ -2,6 +2,7 @@ package com.beniamin.projecttemplatewithauth.service.impl;
 
 import com.beniamin.projecttemplatewithauth.dto.LoginDto;
 import com.beniamin.projecttemplatewithauth.dto.SignUpDto;
+import com.beniamin.projecttemplatewithauth.dto.UserInfoDto;
 import com.beniamin.projecttemplatewithauth.entity.Role;
 import com.beniamin.projecttemplatewithauth.entity.RoleName;
 import com.beniamin.projecttemplatewithauth.entity.User;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class AuthServiceImpl implements AuthService {
@@ -80,6 +82,19 @@ public class AuthServiceImpl implements AuthService {
         userRepository.save(user);
 
         return "User registered successfully!";
+    }
+
+    @Override
+    public UserInfoDto getUserInfo(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found with username: " + username));
+        
+        return new UserInfoDto(
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRoles().stream().map(role -> role.getName().name()).collect(Collectors.toSet())
+        );
     }
 }
 

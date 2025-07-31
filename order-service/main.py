@@ -10,6 +10,10 @@ import logging.handlers
 from pythonjsonlogger import jsonlogger
 from datetime import datetime
 import json
+from pydantic import BaseModel
+from typing import Dict, Any, List, Optional
+import mysql.connector
+from mysql.connector import Error
 
 # Environment detection
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
@@ -132,6 +136,96 @@ app.add_middleware(
 # Service URLs from environment variables
 USER_SERVICE_URL = os.getenv("USER_SERVICE_URL", "http://localhost:8081")
 PRODUCT_SERVICE_URL = os.getenv("PRODUCT_SERVICE_URL", "http://localhost:8082")
+CART_SERVICE_URL = os.getenv("CART_SERVICE_URL", "http://localhost:7005")
+PAYMENT_SERVICE_URL = os.getenv("PAYMENT_SERVICE_URL", "http://localhost:7006")
+
+# MySQL Configuration
+MYSQL_HOST = os.getenv("MYSQL_HOST", "localhost")
+MYSQL_PORT = int(os.getenv("MYSQL_PORT", "3309"))
+MYSQL_USER = os.getenv("MYSQL_USER", "myuser")
+MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD", "secret")
+MYSQL_DATABASE = os.getenv("MYSQL_DATABASE", "order_db")
+
+def get_db_connection():
+    """Get MySQL database connection"""
+    try:
+        # First try to connect without specifying database
+        connection = mysql.connector.connect(
+            host=MYSQL_HOST,
+            port=MYSQL_PORT,
+            user=MYSQL_USER,
+            password=MYSQL_PASSWORD
+        )
+        
+        cursor = connection.cursor()
+        
+        # Create database if it doesn't exist
+        cursor.execute(f"CREATE DATABASE IF NOT EXISTS {MYSQL_DATABASE}")
+        cursor.execute(f"USE {MYSQL_DATABASE}")
+        
+        # Create orders table if it doesn't exist
+        create_orders_table = """
+        CREATE TABLE IF NOT EXISTS orders (
+            id VARCHAR(36) PRIMARY KEY,
+            customer_id VARCHAR(50) NOT NULL,
+            customer_name VARCHAR(100) NOT NULL,
+            product_id BIGINT NOT NULL,
+            product_name VARCHAR(200) NOT NULL,
+            quantity INT NOT NULL,
+            unit_price DECIMAL(10,2) NOT NULL,
+            total_amount DECIMAL(10,2) NOT NULL,
+            status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        )
+        """
+        
+        cursor.execute(create_orders_table)
+        connection.commit()
+        
+        logger.info(f"Connected to MySQL database: {MYSQL_DATABASE}")
+        return connection
+        
+    except Error as e:
+        logger.error(f"Error connecting to MySQL: {e}")
+        logger.error("Please ensure MySQL is running and credentials are correct")
+        logger.error(f"Host: {MYSQL_HOST}, Port: {MYSQL_PORT}, User: {MYSQL_USER}, Database: {MYSQL_DATABASE}")
+        raise HTTPException(status_code=500, detail="Database connection failed")
+
+def init_database():
+    """Initialize database tables"""
+    try:
+        connection = get_db_connection()
+        logger.info("Database initialized successfully")
+        connection.close()
+    except Exception as e:
+        logger.error(f"Error initializing database: {e}")
+        # Don't raise exception here, let the service start and handle DB errors gracefully
+
+# Initialize database on startup
+init_database()
+
+# Pydantic models
+class OrderItem(BaseModel):
+    product_id: int
+    product_name: str
+    quantity: int
+    unit_price: float
+    total_price: float
+
+class CreateOrderRequest(BaseModel):
+    customer_id: str
+    customer_name: str
+    items: List[OrderItem]
+    total_amount: float
+    status: str = "PENDING"
+
+class UpdateOrderStatusRequest(BaseModel):
+    status: str
+
+class CompleteFlowRequest(BaseModel):
+    product_id: int
+    quantity: int
 
 @app.middleware("http")
 async def trace_id_middleware(request: Request, call_next):
@@ -158,6 +252,10 @@ def get_logger():
         framework="fastapi",
         log_format="snake_case"
     )
+
+@app.get("/")
+async def root():
+    return {"message": "Order Service is running"}
 
 @app.get("/health")
 async def health_check():
@@ -272,41 +370,229 @@ async def mask_sensitive_data():
         )
     return {"message": "Sensitive data logs generated"}
 
-@app.post("/orders")
-async def create_order(request: Request):
+@app.post("/api/orders")
+async def create_order(request: CreateOrderRequest):
     """Create a new order"""
     log = get_logger()
     trace_id = trace_id_var.get()
     log.info("order_creation_requested", trace_id=trace_id)
     
     try:
-        order_data = await request.json()
+        connection = get_db_connection()
+        cursor = connection.cursor()
+        
         order_id = str(uuid.uuid4())
         
-        log.info("order_creation_initiated", 
-                 trace_id=trace_id,
-                 order_id=order_id,
-                 customer_id=order_data.get("customer_id"),
-                 item_count=len(order_data.get("items", [])))
+        # Insert order into database
+        insert_query = """
+        INSERT INTO orders (id, customer_id, customer_name, product_id, product_name, 
+                           quantity, unit_price, total_amount, status)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """
         
-        # Simulate order creation process
-        log.info("order_validation_started", trace_id=trace_id, order_id=order_id)
-        log.info("payment_authorization_requested", trace_id=trace_id, order_id=order_id)
-        log.info("inventory_reservation_started", trace_id=trace_id, order_id=order_id)
-        log.info("order_creation_completed", trace_id=trace_id, order_id=order_id)
+        # For simplicity, we'll insert the first item from the list
+        item = request.items[0] if request.items else None
+        if not item:
+            raise HTTPException(status_code=400, detail="Order must have at least one item")
+        
+        values = (
+            order_id,
+            request.customer_id,
+            request.customer_name,
+            item.product_id,
+            item.product_name,
+            item.quantity,
+            item.unit_price,
+            request.total_amount,
+            request.status
+        )
+        
+        cursor.execute(insert_query, values)
+        connection.commit()
+        
+        log.info(f"Order created with ID: {order_id}")
         
         return {
             "order_id": order_id,
-            "status": "created",
-            "message": "Order created successfully"
+            "customer_id": request.customer_id,
+            "customer_name": request.customer_name,
+            "items": [item.dict() for item in request.items],
+            "total_amount": request.total_amount,
+            "status": request.status,
+            "created_at": datetime.now().isoformat()
         }
         
+    except Error as e:
+        log.error(f"Database error: {e}")
+        raise HTTPException(status_code=500, detail="Failed to create order")
     except Exception as e:
         log.error("order_creation_failed", 
                  trace_id=trace_id,
                  error_message=str(e),
                  error_type=type(e).__name__)
         raise HTTPException(status_code=400, detail="Failed to create order")
+    finally:
+        if connection.is_connected():
+            cursor.close()
+            connection.close()
+
+@app.patch("/api/orders/{order_id}/status")
+async def update_order_status(order_id: str, request: UpdateOrderStatusRequest):
+    """Update order status"""
+    log = get_logger()
+    trace_id = trace_id_var.get()
+    log.info("order_status_update_requested", trace_id=trace_id, order_id=order_id, new_status=request.status)
+    
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+        
+        update_query = "UPDATE orders SET status = %s WHERE id = %s"
+        cursor.execute(update_query, (request.status, order_id))
+        
+        if cursor.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Order not found")
+        
+        connection.commit()
+        log.info("order_status_updated_successfully", 
+                 trace_id=trace_id, 
+                 order_id=order_id, 
+                 new_status=request.status)
+        
+        return {
+            "orderId": order_id,
+            "status": request.status,
+            "message": "Order status updated successfully"
+        }
+        
+    except Error as e:
+        log.error(f"Database error: {e}")
+        raise HTTPException(status_code=500, detail="Failed to update order status")
+    except Exception as e:
+        log.error("order_status_update_failed", 
+                 trace_id=trace_id,
+                 order_id=order_id,
+                 error_message=str(e),
+                 error_type=type(e).__name__)
+        raise HTTPException(status_code=400, detail="Failed to update order status")
+    finally:
+        if connection.is_connected():
+            cursor.close()
+            connection.close()
+
+@app.post("/api/orders/checkout")
+async def checkout(request: CompleteFlowRequest, req: Request):
+    """Complete checkout flow: get product, add to cart, create order, process payment, update status, reduce inventory"""
+    log = get_logger()
+    trace_id = trace_id_var.get()
+    try:
+        # Get user info from headers (sent by API Gateway)
+        user_id = req.headers.get("X-User-Id", "unknown")
+        username = req.headers.get("X-Username", "unknown")
+        
+        log.info(f"Starting checkout flow for user: {username} (ID: {user_id})")
+        log.info(f"Product: {request.product_id}, Quantity: {request.quantity}")
+        
+        # Step 1: Get product details from Product Service
+        log.info("Step 1: Getting product details from Product Service")
+        product_response = httpx.get(f"{PRODUCT_SERVICE_URL}/api/products/{request.product_id}")
+        if product_response.status_code != 200:
+            raise HTTPException(status_code=404, detail="Product not found")
+        
+        product_data = product_response.json()
+        log.info(f"Product retrieved: {product_data['name']} - Price: ${product_data['price']}")
+        
+        # Step 2: Mock adding to cart
+        log.info("Step 2: Adding product to cart (mock)")
+        cart_response = httpx.post(f"{CART_SERVICE_URL}/cart/add", json={
+            "product_id": request.product_id,
+            "quantity": request.quantity,
+            "user_id": user_id
+        })
+        log.info(f"Cart API called - Status: {cart_response.status_code}")
+        
+        # Step 3: Create order in database
+        log.info("Step 3: Creating order in database")
+        connection = get_db_connection()
+        cursor = connection.cursor()
+        
+        order_id = str(uuid.uuid4())
+        total_amount = product_data["price"] * request.quantity
+        
+        insert_query = """
+        INSERT INTO orders (id, customer_id, customer_name, product_id, product_name, 
+                           quantity, unit_price, total_amount, status)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """
+        
+        values = (
+            order_id,
+            user_id,
+            username,
+            request.product_id,
+            product_data["name"],
+            request.quantity,
+            product_data["price"],
+            total_amount,
+            "PENDING"
+        )
+        
+        cursor.execute(insert_query, values)
+        connection.commit()
+        log.info(f"Order created with ID: {order_id}")
+        
+        # Step 4: Mock payment processing
+        log.info("Step 4: Processing payment (mock)")
+        payment_response = httpx.post(f"{PAYMENT_SERVICE_URL}/payment/process", json={
+            "order_id": order_id,
+            "amount": total_amount,
+            "payment_method": "credit_card"
+        })
+        log.info(f"Payment API called - Status: {payment_response.status_code}")
+        
+        # Step 5: Update order status to PAID
+        log.info("Step 5: Updating order status to PAID")
+        update_query = "UPDATE orders SET status = %s WHERE id = %s"
+        cursor.execute(update_query, ("PAID", order_id))
+        connection.commit()
+        log.info(f"Order {order_id} status updated to PAID")
+        
+        # Step 6: Reduce product inventory
+        log.info("Step 6: Reducing product inventory")
+        inventory_response = httpx.patch(
+            f"{PRODUCT_SERVICE_URL}/api/products/{request.product_id}/reduce",
+            json={
+                "productId": request.product_id,
+                "quantity": request.quantity,
+                "orderId": order_id
+            }
+        )
+        log.info(f"Inventory reduction API called - Status: {inventory_response.status_code}")
+        
+        log.info("Checkout flow completed successfully!")
+        
+        return {
+            "orderId": order_id,
+            "status": "PAID",
+            "message": "Checkout completed successfully",
+            "paymentStatus": "SUCCESS",
+            "transactionId": f"TXN-{uuid.uuid4()}",
+            "productId": request.product_id,
+            "quantity": request.quantity,
+            "totalAmount": total_amount,
+            "customerName": username
+        }
+        
+    except Error as e:
+        log.error(f"Database error: {e}")
+        raise HTTPException(status_code=500, detail=f"Checkout failed: {str(e)}")
+    except Exception as e:
+        log.error(f"Error in checkout flow: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Checkout failed: {str(e)}")
+    finally:
+        if connection.is_connected():
+            cursor.close()
+            connection.close()
 
 if __name__ == "__main__":
     import uvicorn
