@@ -13,6 +13,14 @@ async def root():
 async def health_check():
     return {"status": "healthy", "service": "order-service"}
 
+@router.get("/test")
+async def health_check():
+    log = get_logger()
+    trace_id = trace_id_var.get()
+
+    log.info("order service health ok", trace_id=trace_id)
+    return {"status": "healthy", "service": "order-service", "trace_id": trace_id}
+
 @router.post("/api/orders")
 async def create_order(request: CreateOrderRequest):
     """Create a new order"""

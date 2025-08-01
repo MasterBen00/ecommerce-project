@@ -2,9 +2,20 @@ from fastapi import FastAPI
 import uvicorn
 import os
 import structlog
+import logging
 from database import init_database
 from routes import router
 from utils import trace_id_middleware
+
+# Configure standard library logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(),  # Console handler
+        logging.FileHandler('logs/order-service.log')  # File handler
+    ]
+)
 
 # Configure structured logging
 structlog.configure(

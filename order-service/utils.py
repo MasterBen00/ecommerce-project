@@ -8,8 +8,12 @@ import structlog
 trace_id_var: ContextVar[str] = ContextVar('trace_id', default='')
 
 def get_logger():
-    """Get structured logger"""
-    return structlog.get_logger()
+    """Get structured logger with trace ID context"""
+    logger = structlog.get_logger()
+    trace_id = trace_id_var.get()
+    if trace_id:
+        logger = logger.bind(trace_id=trace_id)
+    return logger
 
 def generate_trace_id():
     """Generate a unique trace ID"""
