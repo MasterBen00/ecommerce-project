@@ -71,3 +71,23 @@ async def checkout(request: CompleteFlowRequest, req: Request, fail: bool = Quer
                  error_message=str(e),
                  error_type=type(e).__name__)
         raise HTTPException(status_code=500, detail=f"Checkout failed: {str(e)}")
+
+@router.post("/api/orders/checkout-withoutpayment")
+async def checkout_without_payment(request: CompleteFlowRequest, req: Request, fail: bool = Query(False)):
+    """Complete checkout flow without payment processing - creates anomaly scenario"""
+    log = get_logger()
+    trace_id = trace_id_var.get()
+    
+    try:
+        # Get user info from headers (sent by API Gateway)
+        user_id = req.headers.get("X-User-Id", "unknown")
+        username = req.headers.get("X-Username", "unknown")
+        
+        return await OrderService.checkout_without_payment(request, user_id, username, log, trace_id, fail)
+
+    except Exception as e:
+        log.error("checkout_without_payment_flow_failed", 
+                 trace_id=trace_id,
+                 error_message=str(e),
+                 error_type=type(e).__name__)
+        raise HTTPException(status_code=500, detail=f"Checkout without payment failed: {str(e)}")

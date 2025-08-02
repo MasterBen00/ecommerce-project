@@ -290,3 +290,143 @@ class OrderService:
             if connection and connection.is_connected():
                 cursor.close()
                 connection.close()
+
+    @staticmethod
+    async def checkout_without_payment(request: CompleteFlowRequest, user_id: str, username: str, log, trace_id, fail: bool = False):
+        """Complete checkout flow without payment processing - creates anomaly scenario"""
+        connection = None
+        try:
+            log.info(f"Starting checkout flow for user: {username} (ID: {user_id})")
+            log.info(f"Product: {request.product_id}, Quantity: {request.quantity}")
+            
+            # Step 1: Get product details from Product Service
+            log.info("Step 1: Getting product details from Product Service")
+            async with httpx.AsyncClient() as client:
+                headers = {"X-Trace-Id": trace_id}
+                response = await client.get(f"{PRODUCT_SERVICE_URL}/api/products/{request.product_id}", headers=headers)
+                response.raise_for_status()
+                product_data = response.json()
+                log.info(f"Product retrieved: {product_data.get('name')} - Price: ${product_data.get('price')}")
+            
+            # Step 2: Add product to cart via Cart Service
+            log.info("Step 2: Adding product to cart")
+            async with httpx.AsyncClient() as client:
+                headers = {"X-Trace-Id": trace_id}
+
+                # First, create/get cart for user
+                log.info(f"Creating/getting cart for user: {user_id}")
+                cart_response = await client.post(
+                    f"{CART_SERVICE_URL}/api/cart",
+                    json={"userId": user_id},
+                    headers=headers
+                )
+                cart_response.raise_for_status()
+                cart_data = cart_response.json()
+                cart_id = cart_data.get("id") or cart_data.get("cartId")
+                log.info(f"Cart ID: {cart_id}")
+
+                # Then, add product to cart
+                log.info(f"Adding product {request.product_id} to cart {cart_id}")
+                product_payload = {
+                    "id": request.product_id,
+                    "name": product_data.get("name"),
+                    "price": product_data.get("price"),
+                    "quantity": request.quantity
+                }
+
+                add_product_response = await client.post(
+                    f"{CART_SERVICE_URL}/api/cart/{cart_id}/products",
+                    json=product_payload,
+                    headers=headers
+                )
+                add_product_response.raise_for_status()
+                log.info("Product added to cart successfully")
+
+            # Step 3: Create order in database
+            log.info("Step 3: Creating order in database")
+            connection = get_db_connection()
+            cursor = connection.cursor()
+            
+            order_id = str(uuid.uuid4())
+            total_amount = product_data.get("price", 0) * request.quantity
+            
+            insert_query = """
+            INSERT INTO orders (id, customer_id, customer_name, product_id, product_name, 
+                               quantity, unit_price, total_amount, status)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """
+            
+            values = (
+                order_id,
+                user_id,
+                username,
+                request.product_id,
+                product_data.get("name"),
+                request.quantity,
+                product_data.get("price"),
+                total_amount,
+                "PENDING"
+            )
+            
+            cursor.execute(insert_query, values)
+            connection.commit()
+            log.info(f"Order created with ID: {order_id}")
+            
+            # Step 4: Process payment (ANOMALY: Actually skipping payment but logging as if it was processed)
+            # log.info("Step 4: Processing payment")
+            
+            # Add delay if fail parameter is True
+            if fail:
+                await asyncio.sleep(3)
+
+            # ANOMALY: Skip payment processing but log as if it was successful
+            # log.info("Payment processing completed successfully")
+            final_order_status = "PAID"
+            
+            # Step 5: Update order status
+            log.info(f"Step 5: Updating order status to {final_order_status}")
+            update_query = "UPDATE orders SET status = %s WHERE id = %s"
+            cursor.execute(update_query, (final_order_status, order_id))
+            connection.commit()
+            log.info(f"Order {order_id} status updated to {final_order_status}")
+
+            # Step 6: Reduce product inventory
+            log.info("Step 6: Reducing product inventory")
+            async with httpx.AsyncClient() as client:
+                headers = {"X-Trace-Id": trace_id}
+                response = await client.patch(
+                    f"{PRODUCT_SERVICE_URL}/api/products/{request.product_id}/reduce",
+                    json={
+                        "productId": request.product_id,
+                        "quantity": request.quantity,
+                        "orderId": order_id
+                    },
+                    headers=headers
+                )
+                response.raise_for_status()
+                log.info(f"Inventory reduced for product {request.product_id}")
+
+            log.info("Checkout flow completed successfully!")
+            
+            return {
+                "orderId": order_id,
+                "status": final_order_status,
+                "message": "Checkout completed successfully",
+                "paymentStatus": "SUCCESS",
+                "transactionId": "PAYMENT_PROCESSED",
+                "productId": request.product_id,
+                "quantity": request.quantity,
+                "totalAmount": total_amount,
+                "customerName": username
+            }
+            
+        except Error as e:
+            log.error(f"Database error: {e}")
+            raise HTTPException(status_code=500, detail=f"Checkout failed: {str(e)}")
+        except Exception as e:
+            log.error(f"Error in checkout flow: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"Checkout failed: {str(e)}")
+        finally:
+            if connection and connection.is_connected():
+                cursor.close()
+                connection.close()

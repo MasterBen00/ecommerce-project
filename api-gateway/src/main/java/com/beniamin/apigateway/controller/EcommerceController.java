@@ -150,6 +150,56 @@ public class EcommerceController {
         }
     }
 
+    @PostMapping("/checkout-withoutpayment")
+    public ResponseEntity<?> checkoutWithoutPayment(@RequestBody Map<String, Object> checkoutRequest,
+                                                   @RequestParam(value = "fail", required = false) Boolean makeItFailQueryParam,
+                                                   @RequestHeader("Authorization") String authHeader) {
+        log.info("Received checkout request");
+
+        boolean makeItFail = makeItFailQueryParam != null && makeItFailQueryParam;
+        try {
+            // Get user info from user service
+            Map<String, Object> userInfo = getUserInfoFromToken(authHeader);
+            log.info("User authenticated: {}", userInfo.get("username"));
+
+            Long productId = Long.parseLong(checkoutRequest.get("product_id").toString());
+            Integer quantity = Integer.parseInt(checkoutRequest.get("quantity").toString());
+
+            log.info("Processing checkout for product: {}, quantity: {}", productId, quantity);
+
+            // Forward request to order service for checkout
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", authHeader);
+            headers.set("X-User-Id", userInfo.get("id").toString());
+            headers.set("X-Username", userInfo.get("username").toString());
+            headers.setContentType(MediaType.APPLICATION_JSON);
+
+            String orderServiceEndpoint = orderServiceUrl + "/api/orders/checkout-withoutpayment";
+            log.info("Calling order service checkout at: {}", orderServiceEndpoint);
+
+            Map<String, Object> orderRequest = new HashMap<>();
+            orderRequest.put("product_id", productId);
+            orderRequest.put("quantity", quantity);
+
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(orderRequest, headers);
+            String urlWithParam = orderServiceEndpoint + "?fail=" + makeItFail;
+            ResponseEntity<Map> response = restTemplate.exchange(
+                    urlWithParam,
+                    HttpMethod.POST,
+                    entity,
+                    Map.class
+            );
+
+            log.info("Checkout completed successfully");
+            return ResponseEntity.ok(response.getBody());
+
+        } catch (Exception e) {
+            log.error("Error in checkout: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Checkout failed: " + e.getMessage()));
+        }
+    }
+
     private Map<String, Object> getUserInfoFromToken(String authHeader) {
         String userServiceEndpoint = userServiceUrl + "/api/auth/me";
 
