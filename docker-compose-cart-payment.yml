@@ -1,0 +1,95 @@
+version: "3.8"
+
+services:
+    # Cart Service
+    cart:
+        build: ./cart
+        ports:
+            - "3000:3000"
+        environment:
+            - NODE_ENV=development
+            - PORT=3000
+        volumes:
+            - ./cart:/app
+            - /app/node_modules
+        restart: unless-stopped
+        networks:
+            - cefalo-network
+        depends_on:
+            - payment
+
+    # Payment Service (Laravel)
+    payment:
+        build:
+            context: "./payment/vendor/laravel/sail/runtimes/8.4"
+            dockerfile: Dockerfile
+            args:
+                WWWGROUP: "${WWWGROUP:-1000}"
+        image: "sail-8.4/app"
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+        ports:
+            - "${APP_PORT:-8000}:80"
+            - "${VITE_PORT:-5173}:${VITE_PORT:-5173}"
+        environment:
+            WWWUSER: "${WWWUSER:-1000}"
+            LARAVEL_SAIL: 1
+            XDEBUG_MODE: "${SAIL_XDEBUG_MODE:-off}"
+            XDEBUG_CONFIG: "${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}"
+            IGNITION_LOCAL_SITES_PATH: "${PWD}"
+        volumes:
+            - ./payment:/var/www/html
+        networks:
+            - cefalo-network
+        depends_on:
+            mysql:
+                condition: service_healthy
+            logstash:
+                condition: service_started
+
+    # MySQL Database
+    mysql:
+        image: "mysql/mysql-server:8.0"
+        ports:
+            - "${FORWARD_DB_PORT:-3306}:3306"
+        environment:
+            MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:-password}"
+            MYSQL_ROOT_HOST: "%"
+            MYSQL_DATABASE: "${DB_DATABASE:-laravel}"
+            MYSQL_USER: "${DB_USERNAME:-sail}"
+            MYSQL_PASSWORD: "${DB_PASSWORD:-password}"
+            MYSQL_ALLOW_EMPTY_PASSWORD: 1
+            MYSQL_EXTRA_OPTIONS: "${MYSQL_EXTRA_OPTIONS}"
+        volumes:
+            - "cefalo-mysql:/var/lib/mysql"
+            - "./payment/vendor/laravel/sail/database/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh"
+        networks:
+            - cefalo-network
+        healthcheck:
+            test:
+                - CMD
+                - mysqladmin
+                - ping
+                - "-p${DB_PASSWORD:-password}"
+            retries: 3
+            timeout: 5s
+
+    # Logstash Service
+    logstash:
+        image: docker.elastic.co/logstash/logstash:9.0.0
+        volumes:
+            - ./payment/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+        ports:
+            - "5044:5044"
+        environment:
+            - LS_JAVA_OPTS=-Xms512m -Xmx512m
+        networks:
+            - cefalo-network
+
+networks:
+    cefalo-network:
+        driver: bridge
+
+volumes:
+    cefalo-mysql:
+        driver: local
