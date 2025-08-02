@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Query
 from models import CreateOrderRequest, UpdateOrderStatusRequest, CompleteFlowRequest
 from services import OrderService
 from utils import get_logger, trace_id_var
@@ -53,7 +53,7 @@ async def update_order_status(order_id: str, request: UpdateOrderStatusRequest):
         raise HTTPException(status_code=400, detail="Failed to update order status")
 
 @router.post("/api/orders/checkout")
-async def checkout(request: CompleteFlowRequest, req: Request):
+async def checkout(request: CompleteFlowRequest, req: Request, fail: bool = Query(False)):
     """Complete checkout flow: get product, add to cart, create order, process payment, update status, reduce inventory"""
     log = get_logger()
     trace_id = trace_id_var.get()
@@ -63,11 +63,11 @@ async def checkout(request: CompleteFlowRequest, req: Request):
         user_id = req.headers.get("X-User-Id", "unknown")
         username = req.headers.get("X-Username", "unknown")
         
-        return await OrderService.checkout(request, user_id, username, log, trace_id)
-        
+        return await OrderService.checkout(request, user_id, username, log, trace_id, fail)
+
     except Exception as e:
         log.error("checkout_flow_failed", 
                  trace_id=trace_id,
                  error_message=str(e),
                  error_type=type(e).__name__)
-        raise HTTPException(status_code=500, detail=f"Checkout failed: {str(e)}") 
+        raise HTTPException(status_code=500, detail=f"Checkout failed: {str(e)}")

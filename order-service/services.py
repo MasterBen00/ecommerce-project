@@ -6,6 +6,7 @@ from mysql.connector import Error
 from database import get_db_connection
 from models import CreateOrderRequest, UpdateOrderStatusRequest, CompleteFlowRequest
 import os
+import asyncio
 
 # Service URLs
 PRODUCT_SERVICE_URL = os.getenv("PRODUCT_SERVICE_URL", "http://localhost:8082")
@@ -96,7 +97,7 @@ class OrderService:
                 connection.close()
 
     @staticmethod
-    async def checkout(request: CompleteFlowRequest, user_id: str, username: str, log, trace_id):
+    async def checkout(request: CompleteFlowRequest, user_id: str, username: str, log, trace_id, fail: bool = False):
         """Complete checkout flow"""
         connection = None
         try:
@@ -178,6 +179,12 @@ class OrderService:
             
             # Step 4: Process payment via Payment Service
             log.info("Step 4: Processing payment")
+
+            # Add delay if fail parameter is True
+            if fail:
+                await asyncio.sleep(3)
+
+
             async with httpx.AsyncClient() as client:
                 headers = {"X-Trace-Id": trace_id}
 

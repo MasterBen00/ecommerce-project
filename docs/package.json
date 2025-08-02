@@ -2,10 +2,10 @@
   "name": "ecommerce-test-script",
   "version": "1.0.0",
   "description": "Test script for e-commerce microservices",
-  "main": "test-flow.js",
+  "main": "checkout-flow-ok.js",
   "scripts": {
-    "test": "node test-flow.js",
-    "start": "node test-flow.js"
+    "test": "node checkout-flow-ok.js",
+    "start": "node checkout-flow-ok.js"
   },
   "dependencies": {
     "axios": "^1.6.0"

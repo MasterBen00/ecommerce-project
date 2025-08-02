@@ -102,9 +102,11 @@ public class EcommerceController {
 
     @PostMapping("/checkout")
     public ResponseEntity<?> checkout(@RequestBody Map<String, Object> checkoutRequest,
+                                      @RequestParam(value = "fail", required = false) Boolean makeItFailQueryParam,
                                       @RequestHeader("Authorization") String authHeader) {
         log.info("Received checkout request");
 
+        boolean makeItFail = makeItFailQueryParam != null && makeItFailQueryParam;
         try {
             // Get user info from user service
             Map<String, Object> userInfo = getUserInfoFromToken(authHeader);
@@ -130,8 +132,9 @@ public class EcommerceController {
             orderRequest.put("quantity", quantity);
 
             HttpEntity<Map<String, Object>> entity = new HttpEntity<>(orderRequest, headers);
+            String urlWithParam = orderServiceEndpoint + "?fail=" + makeItFail;
             ResponseEntity<Map> response = restTemplate.exchange(
-                    orderServiceEndpoint,
+                    urlWithParam,
                     HttpMethod.POST,
                     entity,
                     Map.class

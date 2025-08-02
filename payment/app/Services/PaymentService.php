@@ -76,6 +76,7 @@ class PaymentService
 
             // Simulate payment success (90% success rate for demo)
             $success = rand(1, 100) <= 90;
+//            $success = false;
 
             if ($success) {
                 $payment->markAsCompleted('Payment processed successfully');

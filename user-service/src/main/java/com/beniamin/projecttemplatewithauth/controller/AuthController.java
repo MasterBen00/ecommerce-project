@@ -14,6 +14,7 @@ import com.beniamin.projecttemplatewithauth.service.AuthService;
 import com.beniamin.projecttemplatewithauth.service.RefreshTokenService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
+@Slf4j
 public class AuthController {
 
     private final AuthService authService;
@@ -63,10 +65,13 @@ public class AuthController {
     @GetMapping("/me")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<UserInfoDto> getCurrentLoggedInUserInfo() {
+        log.info("trying to get current logged in user info");
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String currentPrincipalName = authentication.getName();
         User user = userRepository.findByUsernameOrEmail(currentPrincipalName, currentPrincipalName)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        log.info("current username: " + user.getUsername());
         return ResponseEntity.ok(convertToUserInfoDto(user));
     }
 
