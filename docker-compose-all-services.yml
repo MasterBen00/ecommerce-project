@@ -105,6 +105,32 @@ services:
     networks:
       - default
 
+
+  cart-logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    ports:
+      - "5048:5044"
+    volumes:
+      - ./cart/logs:/logs
+      - ./cart/logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
+    environment:
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
+    networks:
+      - default
+
+
+  payment-logstash:
+    image: docker.elastic.co/logstash/logstash:8.11.0
+    ports:
+      - "5049:5044"
+    volumes:
+      - ./payment/storage/logs:/logs
+      - ./payment/logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
+    environment:
+      - LS_JAVA_OPTS=-Xmx256m -Xms256m
+    networks:
+      - default
+
 volumes:
   log_mysql_data:
   order_mysql_data:

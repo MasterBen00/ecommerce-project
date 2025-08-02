@@ -21,32 +21,43 @@ const logger = winston.createLogger({
                 winston.format.simple()
             ),
         }),
-
-        // Logstash transport for production logging
-        new LogstashTransport({
-            host: process.env.LOGSTASH_HOST || "localhost",
-            port: process.env.LOGSTASH_PORT || 5000,
-            node_name: "cart-service",
-            meta: {
-                service: "cart-service",
-                environment: process.env.NODE_ENV || "development",
-            },
+        // Single file transport for all log levels
+        new winston.transports.File({
+            filename: 'logs/cart-service.log',
+            level: 'silly', // capture all log levels
+            format: winston.format.combine(
+                winston.format.timestamp(),
+                winston.format.json()
+            ),
         }),
+
+
+
+        // // Logstash transport for production logging
+        // new LogstashTransport({
+        //     host: process.env.LOGSTASH_HOST || "localhost",
+        //     port: process.env.LOGSTASH_PORT || 5000,
+        //     node_name: "cart-service",
+        //     meta: {
+        //         service: "cart-service",
+        //         environment: process.env.NODE_ENV || "development",
+        //     },
+        // }),
     ],
 });
 
 // Add error handling for Logstash transport
-logger.transports.forEach((transport) => {
-    if (transport instanceof LogstashTransport) {
-        transport.on("error", (error) => {
-            console.error("Logstash transport error:", error);
-        });
-
-        transport.on("connect", () => {
-            console.log("Connected to Logstash");
-        });
-    }
-});
+// logger.transports.forEach((transport) => {
+//     if (transport instanceof LogstashTransport) {
+//         transport.on("error", (error) => {
+//             console.error("Logstash transport error:", error);
+//         });
+//
+//         transport.on("connect", () => {
+//             console.log("Connected to Logstash");
+//         });
+//     }
+// });
 
 // Create a stream object for Morgan HTTP logging
 logger.stream = {

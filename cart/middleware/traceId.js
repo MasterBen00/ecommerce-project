@@ -8,6 +8,7 @@ const traceIdMiddleware = (req, res, next) => {
     // Check for existing trace ID in headers
     const existingTraceId =
         req.headers["x-trace-id"] ||
+        req.headers["X-Trace-Id"] ||
         req.headers["x-request-id"] ||
         req.headers["trace-id"];
 
@@ -22,6 +23,7 @@ const traceIdMiddleware = (req, res, next) => {
 
     // Add trace ID to request headers for downstream services
     req.headers["x-trace-id"] = traceId;
+    req.headers["X-Trace-Id"] = traceId;
 
     next();
 };

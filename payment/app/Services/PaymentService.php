@@ -72,7 +72,7 @@ class PaymentService
 
         try {
             // Simulate payment processing delay
-            sleep(2);
+//            sleep(2);
 
             // Simulate payment success (90% success rate for demo)
             $success = rand(1, 100) <= 90;

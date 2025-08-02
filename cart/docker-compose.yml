@@ -34,49 +34,19 @@ services:
     networks:
       - cart-network
 
-  logstash:
+  cart-logstash:
     image: docker.elastic.co/logstash/logstash:8.11.0
     ports:
-      - "5000:5000"
-      - "9600:9600"
+      - "5048:5044"
+    volumes:
+      - ./logs:/logs
+      - ./logstash-batch.conf:/usr/share/logstash/pipeline/logstash.conf
     environment:
       - LS_JAVA_OPTS=-Xmx256m -Xms256m
-    volumes:
-      - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
-      - ./logs:/var/log/cart-service
-    command: logstash -f /usr/share/logstash/pipeline/logstash.conf
-    restart: unless-stopped
-    networks:
-      - cart-network
-
-  elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
-    environment:
-      - discovery.type=single-node
-      - xpack.security.enabled=false
-      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
-    ports:
-      - "9200:9200"
-    volumes:
-      - elasticsearch_data:/usr/share/elasticsearch/data
-    restart: unless-stopped
-    networks:
-      - cart-network
-
-  kibana:
-    image: docker.elastic.co/kibana/kibana:8.11.0
-    environment:
-      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-    ports:
-      - "5601:5601"
-    depends_on:
-      - elasticsearch
-    restart: unless-stopped
     networks:
       - cart-network
 
 volumes:
-  elasticsearch_data:
   redis_data:
 
 networks:

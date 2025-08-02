@@ -17,8 +17,10 @@ class LogstashLogger
      */
     public function __invoke(array $config): LoggerInterface
     {
-        $handler = new SocketHandler("udp://{$config['host']}:{$config['port']}");
-        $handler->setFormatter(new LogstashFormatter(config('app.name')));
+        // Use a single file handler for standalone logging
+        $logFile = $config['file'] ?? storage_path('logs/payment-service.log');
+        $handler = new \Monolog\Handler\StreamHandler($logFile, $config['level'] ?? Logger::DEBUG);
+        $handler->setFormatter(new \Monolog\Formatter\LineFormatter(null, null, true, true));
 
         $logger = new Logger('logstash.main', [$handler]);
 
